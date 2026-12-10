@@ -75,7 +75,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-            className="relative w-full max-w-[540px] rounded-[28px] p-6 sm:p-8 bg-white/92 backdrop-blur-2xl border border-white/80 shadow-[0_32px_80px_-16px_rgba(11,79,159,0.45)] text-[#0F1115]"
+            className="relative w-full max-w-[540px] max-h-[90svh] overflow-y-auto rounded-[24px] sm:rounded-[28px] p-5 sm:p-8 bg-white/92 backdrop-blur-2xl border border-white/80 shadow-[0_32px_80px_-16px_rgba(11,79,159,0.45)] text-[#0F1115]"
           >
             <div className="flex items-center justify-between mb-5">
               <div className="flex items-center gap-2.5">

@@ -50,14 +50,17 @@ interface ServiceTiltCardProps {
   service: ServiceItem
   isWide?: boolean
   onSelectService: (serviceTitle: string) => void
+  onOpenFigma?: () => void
 }
 
 const ServiceTiltCard: React.FC<ServiceTiltCardProps> = ({
   service,
   isWide = false,
   onSelectService,
+  onOpenFigma,
 }) => {
   const cardRef = useRef<HTMLDivElement>(null)
+  const isFigmaCard = service.id === 'figma-design-systems' && !!onOpenFigma
 
   const rawRotateX = useMotionValue(0)
   const rawRotateY = useMotionValue(0)
@@ -70,6 +73,9 @@ const ServiceTiltCard: React.FC<ServiceTiltCardProps> = ({
   const specularBg = useMotionTemplate`radial-gradient(380px circle at ${sheenX}% ${sheenY}%, rgba(255, 255, 255, 0.72), rgba(56, 152, 236, 0.08) 42%, transparent 72%)`
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (typeof window !== 'undefined' && !window.matchMedia('(pointer: fine)').matches) {
+      return
+    }
     const rect = cardRef.current?.getBoundingClientRect()
     if (!rect) return
     const px = (e.clientX - rect.left) / rect.width
@@ -109,12 +115,15 @@ const ServiceTiltCard: React.FC<ServiceTiltCardProps> = ({
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
+        onClick={isFigmaCard ? onOpenFigma : undefined}
         style={{
           rotateX,
           rotateY,
           transformStyle: 'preserve-3d',
         }}
-        className="group relative h-full rounded-[28px] p-6 sm:p-7 glass-light transition-shadow duration-300 hover:shadow-[0_28px_64px_-16px_rgba(11,79,159,0.16),0_8px_24px_-6px_rgba(15,17,21,0.06)] overflow-hidden flex flex-col justify-between"
+        className={`group relative h-full rounded-[24px] sm:rounded-[28px] p-5 sm:p-7 glass-light transition-shadow duration-300 hover:shadow-[0_28px_64px_-16px_rgba(11,79,159,0.16),0_8px_24px_-6px_rgba(15,17,21,0.06)] overflow-hidden flex flex-col justify-between ${
+          isFigmaCard ? 'cursor-pointer ring-1 ring-[#0B4F9F]/20' : ''
+        }`}
       >
         {/* Dynamic specular light sheen tracking cursor */}
         <motion.div
@@ -170,15 +179,30 @@ const ServiceTiltCard: React.FC<ServiceTiltCardProps> = ({
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={() => onSelectService(service.title)}
-            aria-label={`Scope a ${service.title} project`}
-            className="inline-flex items-center gap-1.5 font-mono-label text-[10px] font-semibold text-[#0F1115] group-hover:text-[#0B4F9F] transition-colors cursor-pointer"
-          >
-            <span>{service.metric}</span>
-            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </button>
+          {isFigmaCard ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                onOpenFigma?.()
+              }}
+              aria-label="Open interactive Figma Design System Studio"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0F1115] hover:bg-[#0B4F9F] text-[#D4FF33] hover:text-white font-mono-label text-[10px] font-semibold transition-colors cursor-pointer"
+            >
+              <span>OPEN FIGMA UI</span>
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onSelectService(service.title)}
+              aria-label={`Scope a ${service.title} project`}
+              className="inline-flex items-center gap-1.5 font-mono-label text-[10px] font-semibold text-[#0F1115] group-hover:text-[#0B4F9F] transition-colors cursor-pointer"
+            >
+              <span>{service.metric}</span>
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
+          )}
         </div>
       </motion.div>
     </motion.div>
@@ -187,10 +211,12 @@ const ServiceTiltCard: React.FC<ServiceTiltCardProps> = ({
 
 interface ServicesSectionProps {
   onSelectService: (serviceTitle: string) => void
+  onOpenFigma: () => void
 }
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({
   onSelectService,
+  onOpenFigma,
 }) => {
   const [activeFilter, setActiveFilter] = useState<ServiceCategory>('all')
 
@@ -202,7 +228,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   return (
     <section
       id="services"
-      className="relative py-20 sm:py-28 overflow-hidden"
+      className="relative py-16 sm:py-28 overflow-hidden"
       style={{
         background:
           'linear-gradient(180deg, #FFFFFF 0%, #F2F6FB 45%, #EDF4FC 100%)',
@@ -214,18 +240,18 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
         className="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-[#3898EC]/12 blur-[120px]"
       />
 
-      <div className="relative z-10 max-w-[1160px] mx-auto px-5 sm:px-8">
+      <div className="relative z-10 max-w-[1160px] mx-auto px-4 sm:px-8">
         {/* Header + Filter Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 sm:mb-14">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-10 sm:mb-14">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 font-mono-label text-[11px] font-medium text-[#0B4F9F] mb-4">
+            <div className="inline-flex items-center gap-2 font-mono-label text-[11px] font-medium text-[#0B4F9F] mb-3 sm:mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-[#0B4F9F]" />
               <span>CORE SERVICES</span>
             </div>
-            <h2 className="font-display font-semibold text-[32px] sm:text-[44px] leading-[1.1] tracking-[-0.03em] text-[#0F1115]">
+            <h2 className="font-display font-semibold text-[28px] sm:text-[44px] leading-[1.12] sm:leading-[1.1] tracking-[-0.03em] text-[#0F1115]">
               Seven core disciplines under one engineering roof.
             </h2>
-            <p className="mt-3.5 text-[15px] sm:text-[16px] leading-[1.6] text-[#0F1115]/68 max-w-xl">
+            <p className="mt-3 sm:mt-3.5 text-[14.5px] sm:text-[16px] leading-[1.6] text-[#0F1115]/68 max-w-xl">
               From distributed PostgreSQL schemas to multi-brand Figma token
               libraries, every layer is designed and shipped by senior teams.
             </p>
@@ -235,7 +261,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           <div
             role="tablist"
             aria-label="Filter core services"
-            className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl sm:rounded-full glass-light self-start lg:self-end"
+            className="w-full sm:w-auto inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl sm:rounded-full glass-light self-start lg:self-end"
           >
             {FILTER_TABS.map((tab) => {
               const isActive = activeFilter === tab.id
@@ -246,7 +272,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   aria-selected={isActive}
                   type="button"
                   onClick={() => setActiveFilter(tab.id)}
-                  className={`relative px-3.5 py-2 rounded-full font-mono-label text-[10.5px] font-semibold transition-all cursor-pointer ${
+                  className={`relative px-3 sm:px-3.5 py-2 rounded-full font-mono-label text-[10px] sm:text-[10.5px] font-semibold transition-all cursor-pointer ${
                     isActive
                       ? 'bg-[#0F1115] text-white shadow-sm'
                       : 'text-[#0F1115]/65 hover:text-[#0F1115] hover:bg-white/60'
@@ -269,7 +295,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
         {/* Interactive 3D-Tilt Apple Glass Bento Grid */}
         <motion.div
           layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
         >
           <AnimatePresence mode="popLayout">
             {filteredServices.map((service, idx) => (
@@ -278,6 +304,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 service={service}
                 isWide={activeFilter === 'all' && idx === 1}
                 onSelectService={onSelectService}
+                onOpenFigma={onOpenFigma}
               />
             ))}
           </AnimatePresence>

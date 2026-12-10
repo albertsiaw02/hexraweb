@@ -28,7 +28,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
   }, [])
 
   return (
-    <header className="fixed top-4 md:top-6 inset-x-0 z-50 px-4 sm:px-6 lg:px-10 pointer-events-none">
+    <header className="fixed top-3 sm:top-4 md:top-6 inset-x-0 z-50 px-3 sm:px-6 lg:px-10 pointer-events-none">
       <div className="max-w-[1280px] mx-auto flex justify-center">
         <motion.nav
           initial={{ y: -20, opacity: 0 }}

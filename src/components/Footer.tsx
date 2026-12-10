@@ -11,7 +11,7 @@ export const Footer: React.FC<FooterProps> = ({ onStartProject }) => {
   return (
     <footer className="bg-white px-2 sm:px-3 md:px-4 pb-3 md:pb-4">
       <div
-        className="relative overflow-hidden rounded-[28px] sm:rounded-[34px] text-white pt-16 sm:pt-20 pb-10 px-6 sm:px-10 md:px-14"
+        className="relative overflow-hidden rounded-[24px] sm:rounded-[34px] text-white pt-12 sm:pt-20 pb-8 sm:pb-10 px-5 sm:px-10 md:px-14"
         style={{
           background:
             'linear-gradient(155deg, #0F1115 0%, #0D2342 52%, #0B4F9F 100%)',

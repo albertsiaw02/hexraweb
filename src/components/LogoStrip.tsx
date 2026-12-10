@@ -73,31 +73,54 @@ const TECH_LOGOS: TechPartner[] = [
   },
 ]
 
-export const LogoStrip: React.FC = () => {
+interface LogoStripProps {
+  onOpenFigma?: () => void
+}
+
+export const LogoStrip: React.FC<LogoStripProps> = ({ onOpenFigma }) => {
   return (
     <section
       aria-label="Core technology stack and partners"
-      className="bg-white border-b border-[#0F1115]/6 py-9 sm:py-11"
+      className="bg-white border-b border-[#0F1115]/6 py-8 sm:py-11"
     >
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-6 gap-x-8 items-center justify-items-center">
-          {TECH_LOGOS.map((logo, idx) => (
-            <motion.div
-              key={logo.name}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.4, delay: idx * 0.05 }}
-              className="group flex items-center gap-2.5 text-[#0F1115] opacity-45 hover:opacity-100 transition-opacity duration-250 cursor-default select-none"
-            >
-              <span className="transition-transform duration-250 group-hover:scale-110">
-                {logo.icon}
-              </span>
-              <span className="font-display font-semibold text-[16px] tracking-[-0.02em]">
-                {logo.name}
-              </span>
-            </motion.div>
-          ))}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-5 gap-x-6 sm:gap-x-8 items-center justify-items-center">
+          {TECH_LOGOS.map((logo, idx) => {
+            const isFigma = logo.name === 'Figma' && onOpenFigma
+            return (
+              <motion.div
+                key={logo.name}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.4, delay: idx * 0.05 }}
+                onClick={isFigma ? onOpenFigma : undefined}
+                role={isFigma ? 'button' : undefined}
+                tabIndex={isFigma ? 0 : undefined}
+                onKeyDown={
+                  isFigma
+                    ? (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault()
+                          onOpenFigma()
+                        }
+                      }
+                    : undefined
+                }
+                title={isFigma ? 'Open interactive Figma UI Studio' : undefined}
+                className={`group flex items-center gap-2.5 text-[#0F1115] opacity-45 hover:opacity-100 transition-opacity duration-250 select-none ${
+                  isFigma ? 'cursor-pointer hover:text-[#0B4F9F]' : 'cursor-default'
+                }`}
+              >
+                <span className="transition-transform duration-250 group-hover:scale-110">
+                  {logo.icon}
+                </span>
+                <span className="font-display font-semibold text-[15px] sm:text-[16px] tracking-[-0.02em]">
+                  {logo.name}
+                </span>
+              </motion.div>
+            )
+          })}
         </div>
       </div>
     </section>
