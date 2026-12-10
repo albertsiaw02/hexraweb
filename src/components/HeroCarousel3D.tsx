@@ -2,7 +2,10 @@ import React, { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
 import {
   Activity,
+  ArrowUpRight,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Database,
   GitBranch,
   Layers,
@@ -14,7 +17,7 @@ import {
 interface ShowcaseCard {
   id: string
   theme: 'light' | 'dark' | 'blue'
-  render: () => React.ReactNode
+  render: (onOpenFigma?: () => void) => React.ReactNode
 }
 
 const SHOWCASE_CARDS: ShowcaseCard[] = [
@@ -218,7 +221,7 @@ const SHOWCASE_CARDS: ShowcaseCard[] = [
   {
     id: 'figma-tokens',
     theme: 'light',
-    render: () => (
+    render: (onOpenFigma) => (
       <div className="flex flex-col justify-between h-full p-4 text-[#0F1115]">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
@@ -255,14 +258,19 @@ const SHOWCASE_CARDS: ShowcaseCard[] = [
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5">
-          <span className="flex-1 text-center py-1.5 rounded-full bg-[#0F1115] text-white text-[10px] font-semibold">
-            Primary CTA
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation()
+            onOpenFigma?.()
+          }}
+          className="w-full flex items-center justify-between px-3 py-1.5 rounded-full bg-[#0F1115] hover:bg-[#0B4F9F] text-white text-[10px] font-semibold transition-colors cursor-pointer"
+        >
+          <span>Open Figma UI</span>
+          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[#D4FF33] text-[#0F1115] text-[9px] font-mono">
+            LIVE <ArrowUpRight className="w-2.5 h-2.5" />
           </span>
-          <span className="px-2.5 py-1.5 rounded-full bg-[#D4FF33] text-[#0F1115] text-[10px] font-semibold">
-            Token
-          </span>
-        </div>
+        </button>
       </div>
     ),
   },
@@ -362,7 +370,11 @@ const SHOWCASE_CARDS: ShowcaseCard[] = [
   },
 ]
 
-export const HeroCarousel3D: React.FC = () => {
+interface HeroCarousel3DProps {
+  onOpenFigma?: () => void
+}
+
+export const HeroCarousel3D: React.FC<HeroCarousel3DProps> = ({ onOpenFigma }) => {
   const containerRef = useRef<HTMLDivElement>(null)
   const [rotationOffset, setRotationOffset] = useState(0)
   const [activeIndex, setActiveIndex] = useState(3) // Center on dark/featured card initially
@@ -509,7 +521,11 @@ export const HeroCarousel3D: React.FC = () => {
                 key={card.id}
                 onClick={() => {
                   if (Math.abs(velocityRef.current) < 0.02) {
-                    setRotationOffset(i)
+                    if (card.id === 'figma-tokens' && onOpenFigma) {
+                      onOpenFigma()
+                    } else {
+                      setRotationOffset(i)
+                    }
                   }
                 }}
                 style={{
@@ -521,11 +537,15 @@ export const HeroCarousel3D: React.FC = () => {
                     ? 'none'
                     : 'opacity 0.25s ease',
                 }}
-                className={`absolute w-[212px] lg:w-[228px] h-[252px] lg:h-[268px] rounded-[24px] overflow-hidden ${surfaceClass} hover:ring-2 hover:ring-white/60`}
+                className={`absolute w-[212px] lg:w-[228px] h-[252px] lg:h-[268px] rounded-[24px] overflow-hidden ${surfaceClass} ${
+                  card.id === 'figma-tokens'
+                    ? 'cursor-pointer hover:ring-2 hover:ring-[#D4FF33]'
+                    : 'hover:ring-2 hover:ring-white/60'
+                }`}
               >
                 {/* Specular top highlight rim */}
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent" />
-                {card.render()}
+                {card.render(onOpenFigma)}
               </div>
             )
           })}
@@ -534,7 +554,7 @@ export const HeroCarousel3D: React.FC = () => {
 
       {/* Mobile: Touch-Swipeable 3D Coverflow */}
       <div
-        className="md:hidden relative h-[280px] w-full flex items-center justify-center overflow-hidden"
+        className="md:hidden relative h-[270px] w-full flex items-center justify-center overflow-hidden"
         style={{ perspective: '1000px' }}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
@@ -557,21 +577,45 @@ export const HeroCarousel3D: React.FC = () => {
           return (
             <motion.div
               key={card.id}
-              onClick={() => setActiveIndex(i)}
+              onClick={() => {
+                if (i === activeIndex && card.id === 'figma-tokens' && onOpenFigma) {
+                  onOpenFigma()
+                } else {
+                  setActiveIndex(i)
+                }
+              }}
               animate={{
-                x: offset * 145,
-                scale: offset === 0 ? 1 : abs === 1 ? 0.85 : 0.72,
-                rotateY: offset * -24,
+                x: offset * 124,
+                scale: offset === 0 ? 1 : abs === 1 ? 0.84 : 0.7,
+                rotateY: offset * -22,
                 zIndex: 30 - abs * 10,
-                opacity: isVisible ? (offset === 0 ? 1 : 0.72) : 0,
+                opacity: isVisible ? (offset === 0 ? 1 : 0.7) : 0,
               }}
               transition={{ type: 'spring', stiffness: 260, damping: 26 }}
-              className={`absolute w-[215px] h-[256px] rounded-[24px] overflow-hidden cursor-pointer ${surfaceClass}`}
+              className={`absolute w-[202px] sm:w-[220px] h-[246px] rounded-[24px] overflow-hidden cursor-pointer ${surfaceClass}`}
             >
-              {card.render()}
+              {card.render(onOpenFigma)}
             </motion.div>
           )
         })}
+
+        {/* Mobile quick navigation buttons */}
+        <button
+          type="button"
+          aria-label="Previous card"
+          onClick={() => setActiveIndex((prev) => (prev - 1 + total) % total)}
+          className="absolute left-2 z-40 w-8 h-8 rounded-full glass-dark text-white flex items-center justify-center cursor-pointer"
+        >
+          <ChevronLeft className="w-4 h-4" />
+        </button>
+        <button
+          type="button"
+          aria-label="Next card"
+          onClick={() => setActiveIndex((prev) => (prev + 1) % total)}
+          className="absolute right-2 z-40 w-8 h-8 rounded-full glass-dark text-white flex items-center justify-center cursor-pointer"
+        >
+          <ChevronRight className="w-4 h-4" />
+        </button>
       </div>
 
       {/* Mobile pagination dots */}

@@ -5,9 +5,13 @@ import { HeroCarousel3D } from './HeroCarousel3D'
 
 interface HeroSectionProps {
   onBookCall: () => void
+  onOpenFigma: () => void
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onBookCall }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  onBookCall,
+  onOpenFigma,
+}) => {
   const heroRef = useRef<HTMLElement>(null)
 
   // Normalized mouse coordinates (-0.5 to 0.5) for smooth telemetry parallax
@@ -52,7 +56,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBookCall }) => {
       className="px-2 sm:px-3 md:px-4 pt-2 sm:pt-3 md:pt-4 bg-white"
     >
       <div
-        className="relative overflow-hidden rounded-[26px] sm:rounded-[32px] md:rounded-[38px] pt-28 sm:pt-32 md:pt-36 pb-10 sm:pb-12 md:pb-14 shadow-[0_30px_80px_-24px_rgba(11,79,159,0.45)]"
+        className="relative overflow-hidden rounded-[24px] sm:rounded-[32px] md:rounded-[38px] pt-24 sm:pt-32 md:pt-36 pb-9 sm:pb-12 md:pb-14 shadow-[0_30px_80px_-24px_rgba(11,79,159,0.45)]"
         style={{
           background:
             'linear-gradient(168deg, #073873 0%, #0B4F9F 26%, #247CD9 62%, #3898EC 82%, #A2D2FF 100%)',
@@ -153,7 +157,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBookCall }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.08 }}
-            className="font-display font-semibold text-white text-[36px] sm:text-[52px] md:text-[62px] leading-[1.05] tracking-[-0.03em] max-w-[820px] mx-auto drop-shadow-[0_4px_24px_rgba(7,35,82,0.28)]"
+            className="font-display font-semibold text-white text-[32px] sm:text-[50px] md:text-[62px] leading-[1.07] sm:leading-[1.05] tracking-[-0.03em] max-w-[820px] mx-auto drop-shadow-[0_4px_24px_rgba(7,35,82,0.28)]"
           >
             Engineering scalable digital systems and interfaces.
           </motion.h1>
@@ -162,7 +166,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBookCall }) => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.16 }}
-            className="mt-5 text-white/85 text-[15px] sm:text-[17px] leading-[1.6] max-w-[600px] mx-auto font-normal"
+            className="mt-4 sm:mt-5 text-white/85 text-[14.5px] sm:text-[17px] leading-[1.6] max-w-[600px] mx-auto font-normal"
           >
             We architect resilient web platforms, native mobile apps, database
             infrastructure, and cohesive Figma design systems.
@@ -173,7 +177,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBookCall }) => {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.24 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
+            className="mt-7 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-3.5 max-w-xs sm:max-w-none mx-auto"
           >
             <motion.a
               href="#work"
@@ -189,7 +193,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBookCall }) => {
               onClick={onBookCall}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="group inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full bg-[#D4FF33] hover:bg-[#dcff57] text-[#0F1115] font-mono-label text-[11px] sm:text-[12px] font-semibold shadow-[0_12px_30px_-6px_rgba(212,255,51,0.6)] transition-colors cursor-pointer"
+              className="group inline-flex items-center justify-between sm:justify-center gap-3 pl-6 pr-2 py-2 rounded-full bg-[#D4FF33] hover:bg-[#dcff57] text-[#0F1115] font-mono-label text-[11px] sm:text-[12px] font-semibold shadow-[0_12px_30px_-6px_rgba(212,255,51,0.6)] transition-colors cursor-pointer"
             >
               <span>BOOK A CALL</span>
               <span className="w-8 h-8 rounded-full bg-[#0F1115] text-white flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -204,9 +208,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBookCall }) => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.32 }}
-          className="relative z-10 mt-8 sm:mt-10"
+          className="relative z-10 mt-7 sm:mt-10"
         >
-          <HeroCarousel3D />
+          <HeroCarousel3D onOpenFigma={onOpenFigma} />
         </motion.div>
 
         {/* Subtle Trust Bar beneath 3D arc */}

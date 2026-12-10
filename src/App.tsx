@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Navbar } from './components/Navbar'
 import { HeroSection } from './components/HeroSection'
 import { LogoStrip } from './components/LogoStrip'
@@ -7,10 +7,40 @@ import { ServicesSection } from './components/ServicesSection'
 import { WorkSection } from './components/WorkSection'
 import { Footer } from './components/Footer'
 import { ProjectModal } from './components/ProjectModal'
+import { FigmaPage } from './components/FigmaPage'
+
+type ActiveView = 'home' | 'figma'
 
 export function App() {
+  const [view, setView] = useState<ActiveView>(() =>
+    window.location.hash === '#figma' ? 'figma' : 'home',
+  )
   const [modalOpen, setModalOpen] = useState(false)
   const [modalScope, setModalScope] = useState<string | undefined>(undefined)
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setView(window.location.hash === '#figma' ? 'figma' : 'home')
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  const openFigmaPage = () => {
+    if (window.location.hash !== '#figma') {
+      window.location.hash = '#figma'
+    }
+    setView('figma')
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+
+  const returnToHome = () => {
+    if (window.location.hash === '#figma') {
+      window.history.pushState(null, '', window.location.pathname + window.location.search)
+    }
+    setView('home')
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
 
   const openProjectModal = (scope?: string) => {
     setModalScope(scope)
@@ -18,27 +48,40 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#0F1115] overflow-x-clip">
-      <Navbar onStartProject={() => openProjectModal()} />
-
-      <main>
-        <HeroSection onBookCall={() => openProjectModal('SaaS Platforms')} />
-        <LogoStrip />
-        <CapabilitiesBento />
-        <ServicesSection
-          onSelectService={(serviceTitle) => openProjectModal(serviceTitle)}
+    <>
+      {view === 'figma' ? (
+        <FigmaPage
+          onBack={returnToHome}
+          onBookSystem={() => openProjectModal('Figma Design Systems')}
         />
-        <WorkSection onStartProject={openProjectModal} />
-      </main>
+      ) : (
+        <div className="min-h-screen bg-white text-[#0F1115] overflow-x-clip">
+          <Navbar onStartProject={() => openProjectModal()} />
 
-      <Footer onStartProject={() => openProjectModal()} />
+          <main>
+            <HeroSection
+              onBookCall={() => openProjectModal('SaaS Platforms')}
+              onOpenFigma={openFigmaPage}
+            />
+            <LogoStrip onOpenFigma={openFigmaPage} />
+            <CapabilitiesBento />
+            <ServicesSection
+              onSelectService={(serviceTitle) => openProjectModal(serviceTitle)}
+              onOpenFigma={openFigmaPage}
+            />
+            <WorkSection onStartProject={openProjectModal} />
+          </main>
+
+          <Footer onStartProject={() => openProjectModal()} />
+        </div>
+      )}
 
       <ProjectModal
         open={modalOpen}
         initialService={modalScope}
         onClose={() => setModalOpen(false)}
       />
-    </div>
+    </>
   )
 }
 

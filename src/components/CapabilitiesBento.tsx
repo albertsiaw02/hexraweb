@@ -11,15 +11,15 @@ const CLIENT_AVATARS = [
 
 export const CapabilitiesBento: React.FC = () => {
   return (
-    <section id="about" className="bg-white py-20 sm:py-28">
-      <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
+    <section id="about" className="bg-white py-16 sm:py-28">
+      <div className="max-w-[1160px] mx-auto px-4 sm:px-8">
         {/* Centered Micro-Tag */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.45 }}
-          className="flex justify-center mb-6"
+          className="flex justify-center mb-5 sm:mb-6"
         >
           <span className="inline-flex items-center gap-2 font-mono-label text-[11px] font-medium text-[#0F1115]/70">
             <span className="w-1.5 h-1.5 rounded-full bg-[#0F1115]" />
@@ -33,12 +33,12 @@ export const CapabilitiesBento: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.55 }}
-          className="font-display text-center font-medium text-[30px] sm:text-[42px] md:text-[50px] leading-[1.15] tracking-[-0.03em] text-[#0F1115] max-w-[820px] mx-auto"
+          className="font-display text-center font-medium text-[26px] sm:text-[40px] md:text-[50px] leading-[1.18] sm:leading-[1.15] tracking-[-0.03em] text-[#0F1115] max-w-[820px] mx-auto"
         >
           A dedicated engineering partner focused on building{' '}
           <span
             aria-hidden="true"
-            className="inline-flex items-center justify-center align-middle w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#3898EC] text-white shadow-[0_8px_20px_-4px_rgba(56,152,236,0.55)] mx-0.5 -translate-y-0.5"
+            className="inline-flex items-center justify-center align-middle w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-[#3898EC] text-white shadow-[0_8px_20px_-4px_rgba(56,152,236,0.55)] mx-0.5 -translate-y-0.5"
           >
             <Zap className="w-4 h-4 sm:w-5 sm:h-5 fill-white" />
           </span>{' '}
@@ -47,7 +47,7 @@ export const CapabilitiesBento: React.FC = () => {
             and{' '}
             <span
               aria-hidden="true"
-              className="inline-flex items-center justify-center align-middle w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#D4FF33] text-[#0F1115] shadow-[0_8px_20px_-4px_rgba(212,255,51,0.7)] mx-0.5 -translate-y-0.5"
+              className="inline-flex items-center justify-center align-middle w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-[#D4FF33] text-[#0F1115] shadow-[0_8px_20px_-4px_rgba(212,255,51,0.7)] mx-0.5 -translate-y-0.5"
             >
               <Cpu className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
             </span>{' '}
@@ -56,14 +56,14 @@ export const CapabilitiesBento: React.FC = () => {
         </motion.h2>
 
         {/* 3-Column Asymmetric Bento Grid */}
-        <div className="mt-14 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div className="mt-10 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
           {/* Left Card (Blue Glass Gradient) — 60+ */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.5 }}
-            className="lg:col-span-4 relative rounded-[28px] overflow-hidden p-5 sm:p-6 min-h-[370px] flex flex-col justify-between shadow-[0_24px_50px_-16px_rgba(11,79,159,0.35)]"
+            className="lg:col-span-4 relative rounded-[24px] sm:rounded-[28px] overflow-hidden p-5 sm:p-6 min-h-[300px] sm:min-h-[370px] flex flex-col justify-between shadow-[0_24px_50px_-16px_rgba(11,79,159,0.35)]"
             style={{
               background:
                 'linear-gradient(155deg, #0B4F9F 0%, #247CD9 52%, #6BB8FA 100%)',
@@ -111,7 +111,7 @@ export const CapabilitiesBento: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.5, delay: 0.08 }}
-            className="lg:col-span-4 rounded-[28px] p-6 sm:p-7 min-h-[370px] flex flex-col justify-between bg-[#F4F6F9]/85 backdrop-blur-xl border border-[#0F1115]/8 shadow-[0_20px_48px_-16px_rgba(15,17,21,0.08),inset_0_1px_0_rgba(255,255,255,0.9)]"
+            className="lg:col-span-4 rounded-[24px] sm:rounded-[28px] p-5 sm:p-7 min-h-[310px] sm:min-h-[370px] flex flex-col justify-between bg-[#F4F6F9]/85 backdrop-blur-xl border border-[#0F1115]/8 shadow-[0_20px_48px_-16px_rgba(15,17,21,0.08),inset_0_1px_0_rgba(255,255,255,0.9)]"
           >
             <div>
               <div className="text-[13px] font-medium text-[#0F1115]/60">
@@ -174,12 +174,12 @@ export const CapabilitiesBento: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="rounded-[28px] p-6 sm:p-7 bg-[#0F1115] text-white flex items-center justify-between gap-4 min-h-[126px] shadow-[0_20px_44px_-14px_rgba(15,17,21,0.35),inset_0_1px_0_rgba(255,255,255,0.14)]"
+              className="rounded-[24px] sm:rounded-[28px] p-5 sm:p-7 bg-[#0F1115] text-white flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 min-h-[116px] sm:min-h-[126px] shadow-[0_20px_44px_-14px_rgba(15,17,21,0.35),inset_0_1px_0_rgba(255,255,255,0.14)]"
             >
               <p className="text-[13px] leading-[1.45] text-white/70 max-w-[190px]">
                 End-to-end engineering &amp; design disciplines
               </p>
-              <div className="font-display font-bold text-[34px] sm:text-[40px] leading-none tracking-[-0.03em] text-white shrink-0">
+              <div className="font-display font-bold text-[32px] sm:text-[40px] leading-none tracking-[-0.03em] text-white shrink-0">
                 7 Core
               </div>
             </motion.div>

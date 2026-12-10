@@ -9,15 +9,15 @@ interface WorkSectionProps {
 
 export const WorkSection: React.FC<WorkSectionProps> = ({ onStartProject }) => {
   return (
-    <section id="work" className="bg-white py-20 sm:py-28">
-      <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
+    <section id="work" className="bg-white py-16 sm:py-28">
+      <div className="max-w-[1160px] mx-auto px-4 sm:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-14">
           <div>
-            <div className="inline-flex items-center gap-2 font-mono-label text-[11px] font-medium text-[#0F1115]/65 mb-4">
+            <div className="inline-flex items-center gap-2 font-mono-label text-[11px] font-medium text-[#0F1115]/65 mb-3 sm:mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-[#0F1115]" />
               <span>SELECTED WORK</span>
             </div>
-            <h2 className="font-display font-semibold text-[32px] sm:text-[42px] leading-[1.1] tracking-[-0.03em] text-[#0F1115]">
+            <h2 className="font-display font-semibold text-[28px] sm:text-[42px] leading-[1.12] sm:leading-[1.1] tracking-[-0.03em] text-[#0F1115]">
               Systems shipped to production.
             </h2>
           </div>
