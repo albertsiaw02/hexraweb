@@ -8,19 +8,24 @@ import { WorkSection } from './components/WorkSection'
 import { Footer } from './components/Footer'
 import { ProjectModal } from './components/ProjectModal'
 import { FigmaPage } from './components/FigmaPage'
+import { UiUxShowcasePage } from './components/UiUxShowcasePage'
 
-type ActiveView = 'home' | 'figma'
+type ActiveView = 'home' | 'figma' | 'uiux'
+
+function getViewFromHash(): ActiveView {
+  if (window.location.hash === '#figma') return 'figma'
+  if (window.location.hash === '#uiux') return 'uiux'
+  return 'home'
+}
 
 export function App() {
-  const [view, setView] = useState<ActiveView>(() =>
-    window.location.hash === '#figma' ? 'figma' : 'home',
-  )
+  const [view, setView] = useState<ActiveView>(getViewFromHash)
   const [modalOpen, setModalOpen] = useState(false)
   const [modalScope, setModalScope] = useState<string | undefined>(undefined)
 
   useEffect(() => {
     const onHashChange = () => {
-      setView(window.location.hash === '#figma' ? 'figma' : 'home')
+      setView(getViewFromHash())
     }
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
@@ -34,8 +39,16 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
+  const openUiUxPage = () => {
+    if (window.location.hash !== '#uiux') {
+      window.location.hash = '#uiux'
+    }
+    setView('uiux')
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+
   const returnToHome = () => {
-    if (window.location.hash === '#figma') {
+    if (window.location.hash === '#figma' || window.location.hash === '#uiux') {
       window.history.pushState(null, '', window.location.pathname + window.location.search)
     }
     setView('home')
@@ -54,9 +67,18 @@ export function App() {
           onBack={returnToHome}
           onBookSystem={() => openProjectModal('Figma Design Systems')}
         />
+      ) : view === 'uiux' ? (
+        <UiUxShowcasePage
+          onBack={returnToHome}
+          onOpenFigma={openFigmaPage}
+          onStartDesignProject={() => openProjectModal('UI/UX Design')}
+        />
       ) : (
         <div className="min-h-screen bg-white text-[#0F1115] overflow-x-clip">
-          <Navbar onStartProject={() => openProjectModal()} />
+          <Navbar
+            onStartProject={() => openProjectModal()}
+            onOpenUiUx={openUiUxPage}
+          />
 
           <main>
             <HeroSection
@@ -68,6 +90,7 @@ export function App() {
             <ServicesSection
               onSelectService={(serviceTitle) => openProjectModal(serviceTitle)}
               onOpenFigma={openFigmaPage}
+              onOpenUiUx={openUiUxPage}
             />
             <WorkSection onStartProject={openProjectModal} />
           </main>
