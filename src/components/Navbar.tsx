@@ -5,16 +5,18 @@ import { HexMark } from './HexMark'
 
 interface NavbarProps {
   onStartProject: () => void
+  onOpenUiUx?: () => void
 }
 
 const NAV_LINKS = [
   { label: 'HOME', href: '#home' },
   { label: 'SERVICES', href: '#services' },
+  { label: 'UI/UX', href: '#uiux', isPage: true },
   { label: 'WORK', href: '#work' },
   { label: 'ABOUT', href: '#about' },
 ]
 
-export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onStartProject, onOpenUiUx }) => {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -68,6 +70,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
               <li key={link.label}>
                 <a
                   href={link.href}
+                  onClick={
+                    link.isPage && onOpenUiUx
+                      ? (e) => {
+                          e.preventDefault()
+                          onOpenUiUx()
+                        }
+                      : undefined
+                  }
                   className={`font-mono-label text-[11px] font-medium px-4 py-2 rounded-full transition-all duration-200 ${
                     scrolled
                       ? 'text-[#0F1115]/75 hover:text-[#0F1115] hover:bg-[#0F1115]/5'
@@ -124,7 +134,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
                 <a
                   key={link.label}
                   href={link.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={(e) => {
+                    setMobileOpen(false)
+                    if (link.isPage && onOpenUiUx) {
+                      e.preventDefault()
+                      onOpenUiUx()
+                    }
+                  }}
                   className="font-mono-label text-xs font-semibold text-[#0F1115]/85 hover:text-[#0F1115] hover:bg-[#0F1115]/5 px-4 py-3 rounded-2xl transition-colors"
                 >
                   {link.label}

@@ -51,6 +51,7 @@ interface ServiceTiltCardProps {
   isWide?: boolean
   onSelectService: (serviceTitle: string) => void
   onOpenFigma?: () => void
+  onOpenUiUx?: () => void
 }
 
 const ServiceTiltCard: React.FC<ServiceTiltCardProps> = ({
@@ -58,9 +59,11 @@ const ServiceTiltCard: React.FC<ServiceTiltCardProps> = ({
   isWide = false,
   onSelectService,
   onOpenFigma,
+  onOpenUiUx,
 }) => {
   const cardRef = useRef<HTMLDivElement>(null)
   const isFigmaCard = service.id === 'figma-design-systems' && !!onOpenFigma
+  const isUiUxCard = service.id === 'ui-ux-design' && !!onOpenUiUx
 
   const rawRotateX = useMotionValue(0)
   const rawRotateY = useMotionValue(0)
@@ -115,14 +118,14 @@ const ServiceTiltCard: React.FC<ServiceTiltCardProps> = ({
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        onClick={isFigmaCard ? onOpenFigma : undefined}
+        onClick={isFigmaCard ? onOpenFigma : isUiUxCard ? onOpenUiUx : undefined}
         style={{
           rotateX,
           rotateY,
           transformStyle: 'preserve-3d',
         }}
         className={`group relative h-full rounded-[24px] sm:rounded-[28px] p-5 sm:p-7 glass-light transition-shadow duration-300 hover:shadow-[0_28px_64px_-16px_rgba(11,79,159,0.16),0_8px_24px_-6px_rgba(15,17,21,0.06)] overflow-hidden flex flex-col justify-between ${
-          isFigmaCard ? 'cursor-pointer ring-1 ring-[#0B4F9F]/20' : ''
+          isFigmaCard || isUiUxCard ? 'cursor-pointer ring-1 ring-[#0B4F9F]/20' : ''
         }`}
       >
         {/* Dynamic specular light sheen tracking cursor */}
@@ -192,6 +195,19 @@ const ServiceTiltCard: React.FC<ServiceTiltCardProps> = ({
               <span>OPEN FIGMA UI</span>
               <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
+          ) : isUiUxCard ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                onOpenUiUx?.()
+              }}
+              aria-label="Open interactive 3D UI/UX Responsive Showcase"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#D4FF33] hover:bg-[#0B4F9F] text-[#0F1115] hover:text-white font-mono-label text-[10px] font-semibold transition-colors cursor-pointer"
+            >
+              <span>3D UI/UX STAGE</span>
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
           ) : (
             <button
               type="button"
@@ -212,11 +228,13 @@ const ServiceTiltCard: React.FC<ServiceTiltCardProps> = ({
 interface ServicesSectionProps {
   onSelectService: (serviceTitle: string) => void
   onOpenFigma: () => void
+  onOpenUiUx: () => void
 }
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({
   onSelectService,
   onOpenFigma,
+  onOpenUiUx,
 }) => {
   const [activeFilter, setActiveFilter] = useState<ServiceCategory>('all')
 
@@ -305,6 +323,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 isWide={activeFilter === 'all' && idx === 1}
                 onSelectService={onSelectService}
                 onOpenFigma={onOpenFigma}
+                onOpenUiUx={onOpenUiUx}
               />
             ))}
           </AnimatePresence>
