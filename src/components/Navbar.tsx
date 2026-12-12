@@ -5,18 +5,20 @@ import { HexMark } from './HexMark'
 
 interface NavbarProps {
   onStartProject: () => void
-  onOpenUiUx?: () => void
+  onOpenBrandGraphics?: () => void
 }
 
 const NAV_LINKS = [
   { label: 'HOME', href: '#home' },
   { label: 'SERVICES', href: '#services' },
-  { label: 'UI/UX', href: '#uiux', isPage: true },
   { label: 'WORK', href: '#work' },
-  { label: 'ABOUT', href: '#about' },
+  { label: 'BRAND & GRAPHICS', href: '#brand', isBrandPage: true },
 ]
 
-export const Navbar: React.FC<NavbarProps> = ({ onStartProject, onOpenUiUx }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  onStartProject,
+  onOpenBrandGraphics,
+}) => {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -71,10 +73,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject, onOpenUiUx }) =>
                 <a
                   href={link.href}
                   onClick={
-                    link.isPage && onOpenUiUx
+                    link.isBrandPage && onOpenBrandGraphics
                       ? (e) => {
                           e.preventDefault()
-                          onOpenUiUx()
+                          onOpenBrandGraphics()
                         }
                       : undefined
                   }
@@ -136,9 +138,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject, onOpenUiUx }) =>
                   href={link.href}
                   onClick={(e) => {
                     setMobileOpen(false)
-                    if (link.isPage && onOpenUiUx) {
+                    if (link.isBrandPage && onOpenBrandGraphics) {
                       e.preventDefault()
-                      onOpenUiUx()
+                      onOpenBrandGraphics()
                     }
                   }}
                   className="font-mono-label text-xs font-semibold text-[#0F1115]/85 hover:text-[#0F1115] hover:bg-[#0F1115]/5 px-4 py-3 rounded-2xl transition-colors"

@@ -9,12 +9,14 @@ import { Footer } from './components/Footer'
 import { ProjectModal } from './components/ProjectModal'
 import { FigmaPage } from './components/FigmaPage'
 import { UiUxShowcasePage } from './components/UiUxShowcasePage'
+import { BrandGraphicsPage } from './components/BrandGraphicsPage'
 
-type ActiveView = 'home' | 'figma' | 'uiux'
+type ActiveView = 'home' | 'figma' | 'uiux' | 'brand'
 
 function getViewFromHash(): ActiveView {
   if (window.location.hash === '#figma') return 'figma'
   if (window.location.hash === '#uiux') return 'uiux'
+  if (window.location.hash === '#brand') return 'brand'
   return 'home'
 }
 
@@ -47,8 +49,20 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
+  const openBrandPage = () => {
+    if (window.location.hash !== '#brand') {
+      window.location.hash = '#brand'
+    }
+    setView('brand')
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+
   const returnToHome = () => {
-    if (window.location.hash === '#figma' || window.location.hash === '#uiux') {
+    if (
+      window.location.hash === '#figma' ||
+      window.location.hash === '#uiux' ||
+      window.location.hash === '#brand'
+    ) {
       window.history.pushState(null, '', window.location.pathname + window.location.search)
     }
     setView('home')
@@ -62,7 +76,12 @@ export function App() {
 
   return (
     <>
-      {view === 'figma' ? (
+      {view === 'brand' ? (
+        <BrandGraphicsPage
+          onBack={returnToHome}
+          onStartProject={() => openProjectModal('Brand & Graphics')}
+        />
+      ) : view === 'figma' ? (
         <FigmaPage
           onBack={returnToHome}
           onBookSystem={() => openProjectModal('Figma Design Systems')}
@@ -77,7 +96,7 @@ export function App() {
         <div className="min-h-screen bg-white text-[#0F1115] overflow-x-clip">
           <Navbar
             onStartProject={() => openProjectModal()}
-            onOpenUiUx={openUiUxPage}
+            onOpenBrandGraphics={openBrandPage}
           />
 
           <main>
