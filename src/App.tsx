@@ -9,13 +9,17 @@ import { Footer } from './components/Footer'
 import { ProjectModal } from './components/ProjectModal'
 import { FigmaPage } from './components/FigmaPage'
 import { UiUxShowcasePage } from './components/UiUxShowcasePage'
+import { InfrastructurePage } from './components/InfrastructurePage'
 import { BrandGraphicsPage } from './components/BrandGraphicsPage'
 
-type ActiveView = 'home' | 'figma' | 'uiux' | 'brand'
+type ActiveView = 'home' | 'figma' | 'uiux' | 'infra' | 'brand'
 
 function getViewFromHash(): ActiveView {
   if (window.location.hash === '#figma') return 'figma'
   if (window.location.hash === '#uiux') return 'uiux'
+  if (window.location.hash === '#infra' || window.location.hash === '#database') {
+    return 'infra'
+  }
   if (window.location.hash === '#brand') return 'brand'
   return 'home'
 }
@@ -49,6 +53,14 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
+  const openInfraPage = () => {
+    if (window.location.hash !== '#infra') {
+      window.location.hash = '#infra'
+    }
+    setView('infra')
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+
   const openBrandPage = () => {
     if (window.location.hash !== '#brand') {
       window.location.hash = '#brand'
@@ -61,6 +73,8 @@ export function App() {
     if (
       window.location.hash === '#figma' ||
       window.location.hash === '#uiux' ||
+      window.location.hash === '#infra' ||
+      window.location.hash === '#database' ||
       window.location.hash === '#brand'
     ) {
       window.history.pushState(null, '', window.location.pathname + window.location.search)
@@ -76,12 +90,7 @@ export function App() {
 
   return (
     <>
-      {view === 'brand' ? (
-        <BrandGraphicsPage
-          onBack={returnToHome}
-          onStartProject={() => openProjectModal('Brand & Graphics')}
-        />
-      ) : view === 'figma' ? (
+      {view === 'figma' ? (
         <FigmaPage
           onBack={returnToHome}
           onBookSystem={() => openProjectModal('Figma Design Systems')}
@@ -92,10 +101,22 @@ export function App() {
           onOpenFigma={openFigmaPage}
           onStartDesignProject={() => openProjectModal('UI/UX Design')}
         />
+      ) : view === 'infra' ? (
+        <InfrastructurePage
+          onBack={returnToHome}
+          onBuildStack={() => openProjectModal('Database Systems')}
+        />
+      ) : view === 'brand' ? (
+        <BrandGraphicsPage
+          onBack={returnToHome}
+          onStartProject={() => openProjectModal('Brand & Graphics')}
+        />
       ) : (
         <div className="min-h-screen bg-white text-[#0F1115] overflow-x-clip">
           <Navbar
             onStartProject={() => openProjectModal()}
+            onOpenUiUx={openUiUxPage}
+            onOpenInfra={openInfraPage}
             onOpenBrandGraphics={openBrandPage}
           />
 
@@ -103,13 +124,19 @@ export function App() {
             <HeroSection
               onBookCall={() => openProjectModal('SaaS Platforms')}
               onOpenFigma={openFigmaPage}
+              onOpenInfra={openInfraPage}
             />
-            <LogoStrip onOpenFigma={openFigmaPage} />
+            <LogoStrip
+              onOpenFigma={openFigmaPage}
+              onOpenInfra={openInfraPage}
+            />
             <CapabilitiesBento />
             <ServicesSection
               onSelectService={(serviceTitle) => openProjectModal(serviceTitle)}
               onOpenFigma={openFigmaPage}
               onOpenUiUx={openUiUxPage}
+              onOpenInfra={openInfraPage}
+              onOpenBrandGraphics={openBrandPage}
             />
             <WorkSection onStartProject={openProjectModal} />
           </main>
