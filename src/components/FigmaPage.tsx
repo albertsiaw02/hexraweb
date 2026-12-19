@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  ArrowLeft,
   ArrowUpRight,
   Check,
   Code2,
@@ -21,6 +20,7 @@ import {
   X,
 } from 'lucide-react'
 import { HexMark } from './HexMark'
+import { GlassNav, type GlassNavTarget } from './GlassNav'
 
 type FigmaTool = 'move' | 'frame' | 'text' | 'comment'
 type InspectorTab = 'design' | 'inspect'
@@ -107,13 +107,13 @@ const COLOR_TOKENS = [
 ]
 
 interface FigmaPageProps {
-  onBack: () => void
   onBookSystem: () => void
+  onNavigate: (target: GlassNavTarget) => void
 }
 
 export const FigmaPage: React.FC<FigmaPageProps> = ({
-  onBack,
   onBookSystem,
+  onNavigate,
 }) => {
   const canvasRef = useRef<HTMLDivElement>(null)
 
@@ -259,130 +259,86 @@ export const FigmaPage: React.FC<FigmaPageProps> = ({
           : 'You • Pin Note'
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#1E1E1E] text-white selection:bg-[#0D99FF] selection:text-white overflow-x-hidden">
-      {/* Top Figma Studio Toolbar */}
-      <header className="sticky top-0 z-40 h-13 sm:h-14 bg-[#2C2C2C] border-b border-white/10 px-2.5 sm:px-4 flex items-center justify-between gap-2">
-        {/* Left: Back to HexraTech + Tool Switcher */}
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/8 hover:bg-white/15 border border-white/10 text-xs font-medium text-white transition-colors shrink-0 cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span className="hidden xs:inline sm:inline">HexraTech</span>
-          </button>
-
-          {/* Tool Selector */}
-          <div
-            role="toolbar"
-            aria-label="Figma canvas tools"
-            className="flex items-center gap-0.5 bg-[#1E1E1E] p-1 rounded-lg border border-white/8"
-          >
-            {[
-              { id: 'move' as const, icon: MousePointer2, label: 'Move (V)' },
-              { id: 'frame' as const, icon: Frame, label: 'Frame (F)' },
-              { id: 'text' as const, icon: Type, label: 'Text (T)' },
-              { id: 'comment' as const, icon: MessageSquare, label: 'Comment (C)' },
-            ].map((tool) => {
-              const Icon = tool.icon
-              const active = activeTool === tool.id
-              return (
-                <button
-                  key={tool.id}
-                  type="button"
-                  title={tool.label}
-                  aria-label={tool.label}
-                  onClick={() => setActiveTool(tool.id)}
-                  className={`w-7 h-7 sm:w-8 sm:h-7 rounded-md flex items-center justify-center transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#0D99FF] text-white shadow-xs'
-                      : 'text-white/65 hover:text-white hover:bg-white/8'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                </button>
-              )
-            })}
-          </div>
-        </div>
-
-        {/* Center: File Title + Breadcrumb */}
-        <div className="hidden md:flex items-center gap-2 text-xs text-white/80 truncate">
-          <HexMark className="w-4 h-4 shrink-0" variant="lime" />
-          <span className="text-white/45">HexraTech Systems</span>
-          <span className="text-white/30">/</span>
-          <span className="font-semibold text-white truncate">
-            Glassify Design System v4.2
-          </span>
-          <span className="ml-1 font-mono text-[10px] px-2 py-0.5 rounded bg-white/8 text-[#D4FF33]">
-            LIVE SYNC
-          </span>
-        </div>
-
-        {/* Right: Collaborators, Zoom, Prototype & Book CTA */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-          {/* Multiplayer Avatars */}
-          <div className="hidden lg:flex items-center -space-x-1.5 mr-1">
-            <span
-              title="Maya Lin — Design Lead"
-              className="w-6 h-6 rounded-full bg-[#0D99FF] text-[10px] font-mono font-bold flex items-center justify-center ring-2 ring-[#2C2C2C]"
+    <div
+      className="min-h-screen flex flex-col text-white selection:bg-[#0D99FF] selection:text-white overflow-x-hidden"
+      style={{ background: 'rgba(15, 17, 21, .56)', backdropFilter: 'blur(24px)' }}
+    >
+      <GlassNav
+        onNavigate={onNavigate}
+        onStartProject={onBookSystem}
+        startLabel="REQUEST KIT"
+        tone="studio"
+        position="sticky"
+        centerContent={
+          <>
+            <div
+              role="toolbar"
+              aria-label="Figma canvas tools"
+              className="flex items-center gap-0.5 bg-[#1E1E1E] p-1 rounded-lg border border-white/8"
             >
-              ML
-            </span>
-            <span
-              title="You — Interactive Guest"
-              className="w-6 h-6 rounded-full bg-[#D4FF33] text-[#0F1115] text-[10px] font-mono font-bold flex items-center justify-center ring-2 ring-[#2C2C2C]"
-            >
-              YOU
-            </span>
-          </div>
-
-          {/* Zoom Controls (Desktop/Tablet) */}
-          <div className="hidden sm:flex items-center gap-1 bg-[#1E1E1E] px-1.5 py-1 rounded-lg border border-white/8 text-[11px] font-mono">
+              {[
+                { id: 'move' as const, icon: MousePointer2, label: 'Move (V)' },
+                { id: 'frame' as const, icon: Frame, label: 'Frame (F)' },
+                { id: 'text' as const, icon: Type, label: 'Text (T)' },
+                { id: 'comment' as const, icon: MessageSquare, label: 'Comment (C)' },
+              ].map((tool) => {
+                const Icon = tool.icon
+                const active = activeTool === tool.id
+                return (
+                  <button
+                    key={tool.id}
+                    type="button"
+                    title={tool.label}
+                    aria-label={tool.label}
+                    onClick={() => setActiveTool(tool.id)}
+                    className={`w-7 h-7 sm:w-8 sm:h-7 rounded-md flex items-center justify-center transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[#0D99FF] text-white shadow-xs'
+                        : 'text-white/65 hover:text-white hover:bg-white/8'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                  </button>
+                )
+              })}
+            </div>
+            <div className="hidden md:flex items-center gap-2 text-xs text-white/80 truncate ml-3">
+              <span className="text-white/45">HexraTech Systems</span>
+              <span className="text-white/30">/</span>
+              <span className="font-semibold text-white truncate">Glassify Design System v4.2</span>
+              <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-white/8 text-[#D4FF33]">LIVE SYNC</span>
+            </div>
+          </>
+        }
+        actionContent={
+          <>
+            <div className="hidden lg:flex items-center -space-x-1.5 mr-1">
+              <span title="Maya Lin — Design Lead" className="w-6 h-6 rounded-full bg-[#0D99FF] text-[10px] font-mono font-bold flex items-center justify-center ring-2 ring-[#2C2C2C]">ML</span>
+              <span title="You — Interactive Guest" className="w-6 h-6 rounded-full bg-[#D4FF33] text-[#0F1115] text-[10px] font-mono font-bold flex items-center justify-center ring-2 ring-[#2C2C2C]">YOU</span>
+            </div>
+            <div className="hidden sm:flex items-center gap-1 bg-[#1E1E1E] px-1.5 py-1 rounded-lg border border-white/8 text-[11px] font-mono">
+              <button type="button" aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(70, z - 10))} className="p-0.5 text-white/65 hover:text-white cursor-pointer">
+                <Minus className="w-3 h-3" />
+              </button>
+              <span className="px-1.5 text-white/85 w-10 text-center">{zoom}%</span>
+              <button type="button" aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(130, z + 10))} className="p-0.5 text-white/65 hover:text-white cursor-pointer">
+                <Plus className="w-3 h-3" />
+              </button>
+            </div>
             <button
               type="button"
-              aria-label="Zoom out"
-              onClick={() => setZoom((z) => Math.max(70, z - 10))}
-              className="p-0.5 text-white/65 hover:text-white cursor-pointer"
+              onClick={() => {
+                setPrototypeToast(true)
+                setTimeout(() => setPrototypeToast(false), 2400)
+              }}
+              title="Preview Interactive Prototype"
+              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/8 hover:bg-white/15 text-xs text-white/90 transition-colors cursor-pointer"
             >
-              <Minus className="w-3 h-3" />
+              <Play className="w-3 h-3 fill-current" />
             </button>
-            <span className="px-1.5 text-white/85 w-10 text-center">{zoom}%</span>
-            <button
-              type="button"
-              aria-label="Zoom in"
-              onClick={() => setZoom((z) => Math.min(130, z + 10))}
-              className="p-0.5 text-white/65 hover:text-white cursor-pointer"
-            >
-              <Plus className="w-3 h-3" />
-            </button>
-          </div>
-
-          {/* Play Prototype */}
-          <button
-            type="button"
-            onClick={() => {
-              setPrototypeToast(true)
-              setTimeout(() => setPrototypeToast(false), 2400)
-            }}
-            title="Preview Interactive Prototype"
-            className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/8 hover:bg-white/15 text-xs text-white/90 transition-colors cursor-pointer"
-          >
-            <Play className="w-3 h-3 fill-current" />
-          </button>
-
-          {/* Primary CTA */}
-          <button
-            type="button"
-            onClick={onBookSystem}
-            className="inline-flex items-center gap-1.5 bg-[#D4FF33] hover:bg-[#dcff57] text-[#0F1115] font-mono-label text-[10px] sm:text-[10.5px] font-semibold px-3 sm:px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer"
-          >
-            <span>REQUEST KIT</span>
-            <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.3]" />
-          </button>
-        </div>
-      </header>
+          </>
+        }
+      />
 
       {/* Mobile Sub-Toolbar for Layers / Inspector / File Name */}
       <div className="lg:hidden bg-[#252526] border-b border-white/10 px-3 py-2 flex items-center justify-between gap-2">
@@ -582,7 +538,7 @@ export const FigmaPage: React.FC<FigmaPageProps> = ({
           onMouseEnter={() => setCursorInside(true)}
           onMouseLeave={() => setCursorInside(false)}
           onClick={handleCanvasClick}
-          className="relative flex-1 bg-[#1E1E1E] overflow-auto md:cursor-none"
+          className="relative flex-1 bg-[#1E1E1E]/55 backdrop-blur-md overflow-auto md:cursor-none"
           style={{
             backgroundImage:
               'radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px)',

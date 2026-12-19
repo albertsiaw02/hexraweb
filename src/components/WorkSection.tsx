@@ -9,7 +9,7 @@ interface WorkSectionProps {
 
 export const WorkSection: React.FC<WorkSectionProps> = ({ onStartProject }) => {
   return (
-    <section id="work" className="bg-white py-16 sm:py-28">
+    <section id="work" className="bg-white/30 backdrop-blur-xl py-16 sm:py-28">
       <div className="max-w-[1160px] mx-auto px-4 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-14">
           <div>

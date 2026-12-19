@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Navbar } from './components/Navbar'
+import { GlassNav, type GlassNavTarget } from './components/GlassNav'
+import { ShaderBackdrop } from './components/ShaderBackdrop'
 import { HeroSection } from './components/HeroSection'
 import { LogoStrip } from './components/LogoStrip'
 import { CapabilitiesBento } from './components/CapabilitiesBento'
@@ -11,8 +12,9 @@ import { FigmaPage } from './components/FigmaPage'
 import { UiUxShowcasePage } from './components/UiUxShowcasePage'
 import { InfrastructurePage } from './components/InfrastructurePage'
 import { BrandGraphicsPage } from './components/BrandGraphicsPage'
+import { SaasPage } from './components/SaasPage'
 
-type ActiveView = 'home' | 'figma' | 'uiux' | 'infra' | 'brand'
+type ActiveView = 'home' | 'figma' | 'uiux' | 'infra' | 'brand' | 'saas'
 
 function getViewFromHash(): ActiveView {
   if (window.location.hash === '#figma') return 'figma'
@@ -21,6 +23,7 @@ function getViewFromHash(): ActiveView {
     return 'infra'
   }
   if (window.location.hash === '#brand') return 'brand'
+  if (window.location.hash === '#saas') return 'saas'
   return 'home'
 }
 
@@ -69,18 +72,43 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
+  const openSaasPage = () => {
+    if (window.location.hash !== '#saas') {
+      window.location.hash = '#saas'
+    }
+    setView('saas')
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+
   const returnToHome = () => {
     if (
       window.location.hash === '#figma' ||
       window.location.hash === '#uiux' ||
       window.location.hash === '#infra' ||
       window.location.hash === '#database' ||
-      window.location.hash === '#brand'
+      window.location.hash === '#brand' ||
+      window.location.hash === '#saas'
     ) {
       window.history.pushState(null, '', window.location.pathname + window.location.search)
     }
     setView('home')
     window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+
+  const openServices = () => {
+    returnToHome()
+    window.setTimeout(() => {
+      document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })
+    }, 0)
+  }
+
+  const navigateFromGlassNav = (target: GlassNavTarget) => {
+    if (target === 'home') returnToHome()
+    if (target === 'services') openServices()
+    if (target === 'uiux') openUiUxPage()
+    if (target === 'brand') openBrandPage()
+    if (target === 'infra') openInfraPage()
+    if (target === 'saas') openSaasPage()
   }
 
   const openProjectModal = (scope?: string) => {
@@ -90,60 +118,70 @@ export function App() {
 
   return (
     <>
-      {view === 'figma' ? (
-        <FigmaPage
-          onBack={returnToHome}
-          onBookSystem={() => openProjectModal('Figma Design Systems')}
-        />
-      ) : view === 'uiux' ? (
-        <UiUxShowcasePage
-          onBack={returnToHome}
-          onOpenFigma={openFigmaPage}
-          onStartDesignProject={() => openProjectModal('UI/UX Design')}
-        />
-      ) : view === 'infra' ? (
-        <InfrastructurePage
-          onBack={returnToHome}
-          onBuildStack={() => openProjectModal('Database Systems')}
-        />
-      ) : view === 'brand' ? (
-        <BrandGraphicsPage
-          onBack={returnToHome}
-          onStartProject={() => openProjectModal('Brand & Graphics')}
-        />
-      ) : (
-        <div className="min-h-screen bg-white text-[#0F1115] overflow-x-clip">
-          <Navbar
-            onStartProject={() => openProjectModal()}
-            onOpenUiUx={openUiUxPage}
+      <ShaderBackdrop />
+      <div className="relative z-10">
+        {view === 'figma' ? (
+          <FigmaPage
+            onBookSystem={() => openProjectModal('Figma Design Systems')}
+            onNavigate={navigateFromGlassNav}
+          />
+        ) : view === 'uiux' ? (
+          <UiUxShowcasePage
+            onOpenFigma={openFigmaPage}
+            onStartDesignProject={() => openProjectModal('UI/UX Design')}
+            onNavigate={navigateFromGlassNav}
+          />
+        ) : view === 'infra' ? (
+          <InfrastructurePage
+            onBuildStack={() => openProjectModal('Database Systems')}
+            onNavigate={navigateFromGlassNav}
+          />
+        ) : view === 'brand' ? (
+          <BrandGraphicsPage
+            onStartProject={() => openProjectModal('Brand & Graphics')}
+            onNavigate={navigateFromGlassNav}
+          />
+        ) : view === 'saas' ? (
+          <SaasPage
+            onBack={returnToHome}
+            onStartProject={() => openProjectModal('SaaS Platforms')}
             onOpenInfra={openInfraPage}
             onOpenBrandGraphics={openBrandPage}
+            onNavigate={navigateFromGlassNav}
           />
+        ) : (
+          <div className="min-h-screen bg-transparent text-[#0F1115] overflow-x-clip">
+            <GlassNav
+              onNavigate={navigateFromGlassNav}
+              onStartProject={() => openProjectModal()}
+            />
 
-          <main>
-            <HeroSection
-              onBookCall={() => openProjectModal('SaaS Platforms')}
-              onOpenFigma={openFigmaPage}
-              onOpenInfra={openInfraPage}
-            />
-            <LogoStrip
-              onOpenFigma={openFigmaPage}
-              onOpenInfra={openInfraPage}
-            />
-            <CapabilitiesBento />
-            <ServicesSection
-              onSelectService={(serviceTitle) => openProjectModal(serviceTitle)}
-              onOpenFigma={openFigmaPage}
-              onOpenUiUx={openUiUxPage}
-              onOpenInfra={openInfraPage}
-              onOpenBrandGraphics={openBrandPage}
-            />
-            <WorkSection onStartProject={openProjectModal} />
-          </main>
+            <main>
+              <HeroSection
+                onBookCall={() => openProjectModal('SaaS Platforms')}
+                onOpenFigma={openFigmaPage}
+                onOpenInfra={openInfraPage}
+              />
+              <LogoStrip
+                onOpenFigma={openFigmaPage}
+                onOpenInfra={openInfraPage}
+              />
+              <CapabilitiesBento />
+              <ServicesSection
+                onSelectService={(serviceTitle) => openProjectModal(serviceTitle)}
+                onOpenFigma={openFigmaPage}
+                onOpenUiUx={openUiUxPage}
+                onOpenInfra={openInfraPage}
+                onOpenBrandGraphics={openBrandPage}
+                onOpenSaas={openSaasPage}
+              />
+              <WorkSection onStartProject={openProjectModal} />
+            </main>
 
-          <Footer onStartProject={() => openProjectModal()} />
-        </div>
-      )}
+            <Footer onStartProject={() => openProjectModal()} />
+          </div>
+        )}
+      </div>
 
       <ProjectModal
         open={modalOpen}

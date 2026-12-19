@@ -9,12 +9,14 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onStartProject }) => {
   return (
-    <footer className="bg-white px-2 sm:px-3 md:px-4 pb-3 md:pb-4">
+    <footer className="bg-transparent px-2 sm:px-3 md:px-4 pb-3 md:pb-4">
       <div
-        className="relative overflow-hidden rounded-[24px] sm:rounded-[34px] text-white pt-12 sm:pt-20 pb-8 sm:pb-10 px-5 sm:px-10 md:px-14"
+        className="relative overflow-hidden rounded-[24px] sm:rounded-[34px] border border-white/30 text-white pt-12 sm:pt-20 pb-8 sm:pb-10 px-5 sm:px-10 md:px-14 backdrop-blur-[22px]"
         style={{
           background:
-            'linear-gradient(155deg, #0F1115 0%, #0D2342 52%, #0B4F9F 100%)',
+            'linear-gradient(155deg, rgba(15,17,21,.88) 0%, rgba(13,35,66,.82) 52%, rgba(11,79,159,.78) 100%)',
+          WebkitBackdropFilter: 'blur(22px) saturate(180%)',
+          backdropFilter: 'blur(22px) saturate(180%)',
         }}
       >
         {/* Subtle volumetric cobalt glow */}

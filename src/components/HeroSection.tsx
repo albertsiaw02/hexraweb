@@ -55,13 +55,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       ref={heroRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="px-2 sm:px-3 md:px-4 pt-2 sm:pt-3 md:pt-4 bg-white"
+      className="px-2 sm:px-3 md:px-4 pt-2 sm:pt-3 md:pt-4"
     >
       <div
-        className="relative overflow-hidden rounded-[24px] sm:rounded-[32px] md:rounded-[38px] pt-24 sm:pt-32 md:pt-36 pb-9 sm:pb-12 md:pb-14 shadow-[0_30px_80px_-24px_rgba(11,79,159,0.45)]"
+        className="relative overflow-hidden rounded-[24px] sm:rounded-[32px] md:rounded-[38px] border border-white/35 pt-24 sm:pt-32 md:pt-36 pb-9 sm:pb-12 md:pb-14 shadow-[0_30px_80px_-24px_rgba(11,79,159,0.45)] backdrop-blur-[22px] saturate-150"
         style={{
           background:
-            'linear-gradient(168deg, #073873 0%, #0B4F9F 26%, #247CD9 62%, #3898EC 82%, #A2D2FF 100%)',
+            'linear-gradient(168deg, rgba(7,56,115,.88) 0%, rgba(11,79,159,.8) 26%, rgba(36,124,217,.76) 62%, rgba(56,152,236,.68) 82%, rgba(162,210,255,.62) 100%)',
         }}
       >
         {/* Layer 1: Interactive Perspective Dot-Grid */}

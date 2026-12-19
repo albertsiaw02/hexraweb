@@ -11,7 +11,7 @@ const CLIENT_AVATARS = [
 
 export const CapabilitiesBento: React.FC = () => {
   return (
-    <section id="about" className="bg-white py-16 sm:py-28">
+    <section id="about" className="bg-white/30 backdrop-blur-xl py-16 sm:py-28">
       <div className="max-w-[1160px] mx-auto px-4 sm:px-8">
         {/* Centered Micro-Tag */}
         <motion.div

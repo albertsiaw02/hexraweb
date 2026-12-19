@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
-  ArrowLeft,
-  ArrowUpRight,
   Brush,
   Check,
   ChevronDown,
@@ -24,6 +22,7 @@ import {
   VolumeX,
 } from 'lucide-react'
 import { HexMark } from './HexMark'
+import { GlassNav, type GlassNavTarget } from './GlassNav'
 
 type StudioMode = 'photoshop' | 'motion'
 
@@ -136,11 +135,11 @@ const layerNames = [
 const keyframePositions = [9, 22, 38, 57, 72, 89]
 
 export function BrandGraphicsPage({
-  onBack,
   onStartProject,
+  onNavigate,
 }: {
-  onBack: () => void
   onStartProject: () => void
+  onNavigate: (target: GlassNavTarget) => void
 }) {
   const [mode, setMode] = useState<StudioMode>('photoshop')
   const [artworkIndex, setArtworkIndex] = useState(0)
@@ -233,92 +232,58 @@ export function BrandGraphicsPage({
   }
 
   return (
-    <div className="min-h-screen lg:h-screen flex flex-col bg-[#1E1E1E] text-white selection:bg-[#0D99FF] selection:text-white overflow-x-hidden lg:overflow-hidden">
-      {/* Top Studio Toolbar matching FigmaPage */}
-      <header className="sticky top-0 z-40 h-13 sm:h-14 shrink-0 bg-[#2C2C2C] border-b border-white/10 px-2.5 sm:px-4 flex items-center justify-between gap-2">
-        {/* Left: Back to HexraTech + Studio Mode Tabs */}
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/8 hover:bg-white/15 border border-white/10 text-xs font-medium text-white transition-colors shrink-0 cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">HexraTech</span>
-          </button>
-
-          <div
-            className="flex items-center gap-0.5 bg-[#1E1E1E] p-1 rounded-lg border border-white/8"
-            role="tablist"
-            aria-label="Studio mode"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'photoshop'}
-              onClick={() => switchMode('photoshop')}
-              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-md font-mono text-[9.5px] sm:text-[10.5px] font-semibold transition-colors cursor-pointer ${
-                mode === 'photoshop'
-                  ? 'bg-[#0D99FF] text-white shadow-xs'
-                  : 'text-white/60 hover:text-white hover:bg-white/6'
-              }`}
-            >
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  mode === 'photoshop' ? 'bg-[#D4FF33]' : 'bg-white/35'
+    <div
+      className="min-h-screen lg:h-screen flex flex-col text-white selection:bg-[#0D99FF] selection:text-white overflow-x-hidden lg:overflow-hidden"
+      style={{ background: 'rgba(15, 17, 21, .56)', backdropFilter: 'blur(24px)' }}
+    >
+      <GlassNav
+        onNavigate={onNavigate}
+        onStartProject={onStartProject}
+        startLabel="START A PROJECT"
+        tone="studio"
+        position="sticky"
+        centerContent={
+          <>
+            <div className="flex items-center gap-0.5 bg-[#1E1E1E] p-1 rounded-lg border border-white/8" role="tablist" aria-label="Studio mode">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === 'photoshop'}
+                onClick={() => switchMode('photoshop')}
+                className={`inline-flex items-center gap-1.5 px-2 sm:px-3 py-1 rounded-md font-mono text-[8px] sm:text-[10px] font-semibold transition-colors cursor-pointer ${
+                  mode === 'photoshop' ? 'bg-[#0D99FF] text-white shadow-xs' : 'text-white/60 hover:text-white hover:bg-white/6'
                 }`}
-              />
-              <span className="hidden xs:inline sm:inline">PHOTOSHOP</span>
-              <span className="xs:hidden sm:hidden">PS</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'motion'}
-              onClick={() => switchMode('motion')}
-              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-md font-mono text-[9.5px] sm:text-[10.5px] font-semibold transition-colors cursor-pointer ${
-                mode === 'motion'
-                  ? 'bg-[#0D99FF] text-white shadow-xs'
-                  : 'text-white/60 hover:text-white hover:bg-white/6'
-              }`}
-            >
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  mode === 'motion' ? 'bg-[#D4FF33]' : 'bg-white/35'
+              >
+                <span className={`h-1.5 w-1.5 rounded-full ${mode === 'photoshop' ? 'bg-[#D4FF33]' : 'bg-white/35'}`} />
+                <span className="hidden sm:inline">PHOTOSHOP</span>
+                <span className="sm:hidden">PS</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === 'motion'}
+                onClick={() => switchMode('motion')}
+                className={`inline-flex items-center gap-1.5 px-2 sm:px-3 py-1 rounded-md font-mono text-[8px] sm:text-[10px] font-semibold transition-colors cursor-pointer ${
+                  mode === 'motion' ? 'bg-[#0D99FF] text-white shadow-xs' : 'text-white/60 hover:text-white hover:bg-white/6'
                 }`}
-              />
-              <span className="hidden xs:inline sm:inline">MOTION</span>
-              <span className="xs:hidden sm:hidden">AE</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Center: Breadcrumb + Active File */}
-        <div className="hidden md:flex items-center gap-2 text-xs text-white/80 truncate">
-          <HexMark className="w-4 h-4 shrink-0" variant="lime" />
-          <span className="text-white/45">HexraTech Studio</span>
-          <span className="text-white/30">/</span>
-          <span className="font-semibold text-white truncate">
-            {mode === 'photoshop' ? artwork.file : clip.file}
-          </span>
-          <span className="ml-1 font-mono text-[10px] px-2 py-0.5 rounded bg-white/8 text-[#D4FF33]">
-            {mode === 'photoshop' ? 'RGB / 8' : '60 FPS'}
-          </span>
-        </div>
-
-        {/* Right: CTA */}
-        <button
-          type="button"
-          onClick={onStartProject}
-          className="inline-flex items-center gap-1.5 bg-[#D4FF33] hover:bg-[#dcff57] text-[#0F1115] font-mono text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.08em] px-3 sm:px-3.5 py-1.5 rounded-lg transition-colors shrink-0 cursor-pointer"
-        >
-          <span>START A PROJECT</span>
-          <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.3]" />
-        </button>
-      </header>
+              >
+                <span className={`h-1.5 w-1.5 rounded-full ${mode === 'motion' ? 'bg-[#D4FF33]' : 'bg-white/35'}`} />
+                <span className="hidden sm:inline">MOTION</span>
+                <span className="sm:hidden">AE</span>
+              </button>
+            </div>
+            <div className="hidden md:flex items-center gap-2 text-xs text-white/80 truncate ml-3">
+              <span className="text-white/45">HexraTech Studio</span>
+              <span className="text-white/30">/</span>
+              <span className="font-semibold text-white truncate">{mode === 'photoshop' ? artwork.file : clip.file}</span>
+              <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-white/8 text-[#D4FF33]">{mode === 'photoshop' ? 'RGB / 8' : '60 FPS'}</span>
+            </div>
+          </>
+        }
+      />
 
       {/* Main Full-Screen Studio Workspace */}
-      <main className="flex flex-1 min-h-0 flex-col overflow-hidden bg-[#1E1E1E]">
+      <main className="flex flex-1 min-h-0 flex-col overflow-hidden bg-transparent">
         <AnimatePresence mode="wait" initial={false}>
           {mode === 'photoshop' ? (
             <motion.div
