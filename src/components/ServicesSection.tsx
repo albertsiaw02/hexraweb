@@ -52,6 +52,8 @@ interface ServiceTiltCardProps {
   onSelectService: (serviceTitle: string) => void
   onOpenFigma?: () => void
   onOpenUiUx?: () => void
+  onOpenInfra?: () => void
+  onOpenBrandGraphics?: () => void
 }
 
 const ServiceTiltCard: React.FC<ServiceTiltCardProps> = ({
@@ -60,10 +62,14 @@ const ServiceTiltCard: React.FC<ServiceTiltCardProps> = ({
   onSelectService,
   onOpenFigma,
   onOpenUiUx,
+  onOpenInfra,
+  onOpenBrandGraphics,
 }) => {
   const cardRef = useRef<HTMLDivElement>(null)
   const isFigmaCard = service.id === 'figma-design-systems' && !!onOpenFigma
   const isUiUxCard = service.id === 'ui-ux-design' && !!onOpenUiUx
+  const isInfraCard = service.id === 'database-systems' && !!onOpenInfra
+  const isBrandCard = service.id === 'brand-graphics' && !!onOpenBrandGraphics
 
   const rawRotateX = useMotionValue(0)
   const rawRotateY = useMotionValue(0)
@@ -118,14 +124,26 @@ const ServiceTiltCard: React.FC<ServiceTiltCardProps> = ({
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        onClick={isFigmaCard ? onOpenFigma : isUiUxCard ? onOpenUiUx : undefined}
+        onClick={
+          isFigmaCard
+            ? onOpenFigma
+            : isUiUxCard
+              ? onOpenUiUx
+              : isInfraCard
+                ? onOpenInfra
+                : isBrandCard
+                  ? onOpenBrandGraphics
+                  : undefined
+        }
         style={{
           rotateX,
           rotateY,
           transformStyle: 'preserve-3d',
         }}
         className={`group relative h-full rounded-[24px] sm:rounded-[28px] p-5 sm:p-7 glass-light transition-shadow duration-300 hover:shadow-[0_28px_64px_-16px_rgba(11,79,159,0.16),0_8px_24px_-6px_rgba(15,17,21,0.06)] overflow-hidden flex flex-col justify-between ${
-          isFigmaCard || isUiUxCard ? 'cursor-pointer ring-1 ring-[#0B4F9F]/20' : ''
+          isFigmaCard || isUiUxCard || isInfraCard || isBrandCard
+            ? 'cursor-pointer ring-1 ring-[#0B4F9F]/20'
+            : ''
         }`}
       >
         {/* Dynamic specular light sheen tracking cursor */}
@@ -208,6 +226,32 @@ const ServiceTiltCard: React.FC<ServiceTiltCardProps> = ({
               <span>3D UI/UX STAGE</span>
               <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
+          ) : isInfraCard ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                onOpenInfra?.()
+              }}
+              aria-label="Open interactive Database and Infrastructure Pipeline"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0F1115] hover:bg-[#0B4F9F] text-[#D4FF33] hover:text-white font-mono-label text-[10px] font-semibold transition-colors cursor-pointer"
+            >
+              <span>INFRA PIPELINE</span>
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
+          ) : isBrandCard ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                onOpenBrandGraphics?.()
+              }}
+              aria-label="Open interactive Brand and Graphics Studio"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0F1115] hover:bg-[#0B4F9F] text-[#D4FF33] hover:text-white font-mono-label text-[10px] font-semibold transition-colors cursor-pointer"
+            >
+              <span>BRAND STUDIO</span>
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
           ) : (
             <button
               type="button"
@@ -229,12 +273,16 @@ interface ServicesSectionProps {
   onSelectService: (serviceTitle: string) => void
   onOpenFigma: () => void
   onOpenUiUx: () => void
+  onOpenInfra: () => void
+  onOpenBrandGraphics: () => void
 }
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({
   onSelectService,
   onOpenFigma,
   onOpenUiUx,
+  onOpenInfra,
+  onOpenBrandGraphics,
 }) => {
   const [activeFilter, setActiveFilter] = useState<ServiceCategory>('all')
 
@@ -290,17 +338,15 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   aria-selected={isActive}
                   type="button"
                   onClick={() => setActiveFilter(tab.id)}
-                  className={`relative px-3 sm:px-3.5 py-2 rounded-full font-mono-label text-[10px] sm:text-[10.5px] font-semibold transition-all cursor-pointer ${
-                    isActive
-                      ? 'bg-[#0F1115] text-white shadow-sm'
-                      : 'text-[#0F1115]/65 hover:text-[#0F1115] hover:bg-white/60'
-                  }`}
+                  className={`relative px-3 sm:px-3.5 py-2 rounded-full font-mono-label text-[10px] sm:text-[10.5px] font-semibold transition-all cursor-pointer ${isActive
+                    ? 'bg-[#0F1115] text-white shadow-sm'
+                    : 'text-[#0F1115]/65 hover:text-[#0F1115] hover:bg-white/60'
+                    }`}
                 >
                   <span>{tab.label}</span>
                   <span
-                    className={`ml-1.5 text-[9.5px] ${
-                      isActive ? 'text-[#D4FF33]' : 'text-[#0F1115]/40'
-                    }`}
+                    className={`ml-1.5 text-[9.5px] ${isActive ? 'text-[#D4FF33]' : 'text-[#0F1115]/40'
+                      }`}
                   >
                     {tab.count}
                   </span>
@@ -324,6 +370,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 onSelectService={onSelectService}
                 onOpenFigma={onOpenFigma}
                 onOpenUiUx={onOpenUiUx}
+                onOpenInfra={onOpenInfra}
+                onOpenBrandGraphics={onOpenBrandGraphics}
               />
             ))}
           </AnimatePresence>

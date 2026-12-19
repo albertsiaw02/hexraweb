@@ -1,5 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
+import { DockerLogo, PostgresLogo } from './BrandLogos'
 
 interface TechPartner {
   name: string
@@ -9,13 +10,7 @@ interface TechPartner {
 const TECH_LOGOS: TechPartner[] = [
   {
     name: 'PostgreSQL',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.75">
-        <ellipse cx="12" cy="6.5" rx="7" ry="3" />
-        <path d="M5 6.5v5c0 1.66 3.13 3 7 3s7-1.34 7-3v-5" />
-        <path d="M5 11.5v5c0 1.66 3.13 3 7 3s7-1.34 7-3v-5" />
-      </svg>
-    ),
+    icon: <PostgresLogo className="w-6 h-6 grayscale group-hover:grayscale-0 transition-all duration-250" />,
   },
   {
     name: 'React',
@@ -61,23 +56,19 @@ const TECH_LOGOS: TechPartner[] = [
   },
   {
     name: 'Docker',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="6" y="10" width="3" height="2.8" />
-        <rect x="9.5" y="10" width="3" height="2.8" />
-        <rect x="13" y="10" width="3" height="2.8" />
-        <rect x="9.5" y="6.8" width="3" height="2.8" />
-        <path d="M3.5 13.5h15.2c1.2 0 1.9-.6 2.3-1.4-.6-.5-1.5-.6-2.2-.3-.2-.9-.9-1.6-1.6-2-.7.6-1 1.6-.7 2.5H4.2c-.4 2.8 1.5 6.2 6.8 6.2 4.6 0 7.7-2.2 9-5" />
-      </svg>
-    ),
+    icon: <DockerLogo className="w-6 h-6 grayscale group-hover:grayscale-0 transition-all duration-250" />,
   },
 ]
 
 interface LogoStripProps {
   onOpenFigma?: () => void
+  onOpenInfra?: () => void
 }
 
-export const LogoStrip: React.FC<LogoStripProps> = ({ onOpenFigma }) => {
+export const LogoStrip: React.FC<LogoStripProps> = ({
+  onOpenFigma,
+  onOpenInfra,
+}) => {
   return (
     <section
       aria-label="Core technology stack and partners"
@@ -86,7 +77,16 @@ export const LogoStrip: React.FC<LogoStripProps> = ({ onOpenFigma }) => {
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-5 gap-x-6 sm:gap-x-8 items-center justify-items-center">
           {TECH_LOGOS.map((logo, idx) => {
-            const isFigma = logo.name === 'Figma' && onOpenFigma
+            const isFigma = logo.name === 'Figma' && !!onOpenFigma
+            const isInfra =
+              (logo.name === 'PostgreSQL' || logo.name === 'Docker') &&
+              !!onOpenInfra
+            const action = isFigma
+              ? onOpenFigma
+              : isInfra
+                ? onOpenInfra
+                : undefined
+
             return (
               <motion.div
                 key={logo.name}
@@ -94,22 +94,28 @@ export const LogoStrip: React.FC<LogoStripProps> = ({ onOpenFigma }) => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
-                onClick={isFigma ? onOpenFigma : undefined}
-                role={isFigma ? 'button' : undefined}
-                tabIndex={isFigma ? 0 : undefined}
+                onClick={action}
+                role={action ? 'button' : undefined}
+                tabIndex={action ? 0 : undefined}
                 onKeyDown={
-                  isFigma
+                  action
                     ? (e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault()
-                          onOpenFigma()
+                          action()
                         }
                       }
                     : undefined
                 }
-                title={isFigma ? 'Open interactive Figma UI Studio' : undefined}
-                className={`group flex items-center gap-2.5 text-[#0F1115] opacity-45 hover:opacity-100 transition-opacity duration-250 select-none ${
-                  isFigma ? 'cursor-pointer hover:text-[#0B4F9F]' : 'cursor-default'
+                title={
+                  isFigma
+                    ? 'Open interactive Figma UI Studio'
+                    : isInfra
+                      ? 'Open Infrastructure & Database Pipeline'
+                      : undefined
+                }
+                className={`group flex items-center gap-2.5 text-[#0F1115] opacity-50 hover:opacity-100 transition-opacity duration-250 select-none ${
+                  action ? 'cursor-pointer hover:text-[#0B4F9F]' : 'cursor-default'
                 }`}
               >
                 <span className="transition-transform duration-250 group-hover:scale-110">

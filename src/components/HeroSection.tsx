@@ -6,11 +6,13 @@ import { HeroCarousel3D } from './HeroCarousel3D'
 interface HeroSectionProps {
   onBookCall: () => void
   onOpenFigma: () => void
+  onOpenInfra: () => void
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onBookCall,
   onOpenFigma,
+  onOpenInfra,
 }) => {
   const heroRef = useRef<HTMLElement>(null)
 
@@ -210,7 +212,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           transition={{ duration: 0.75, delay: 0.32 }}
           className="relative z-10 mt-7 sm:mt-10"
         >
-          <HeroCarousel3D onOpenFigma={onOpenFigma} />
+          <HeroCarousel3D
+            onOpenFigma={onOpenFigma}
+            onOpenInfra={onOpenInfra}
+          />
         </motion.div>
 
         {/* Subtle Trust Bar beneath 3D arc */}

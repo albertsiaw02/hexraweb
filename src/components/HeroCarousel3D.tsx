@@ -17,7 +17,10 @@ import {
 interface ShowcaseCard {
   id: string
   theme: 'light' | 'dark' | 'blue'
-  render: (onOpenFigma?: () => void) => React.ReactNode
+  render: (actions?: {
+    onOpenFigma?: () => void
+    onOpenInfra?: () => void
+  }) => React.ReactNode
 }
 
 const SHOWCASE_CARDS: ShowcaseCard[] = [
@@ -131,7 +134,7 @@ const SHOWCASE_CARDS: ShowcaseCard[] = [
   {
     id: 'db-topology',
     theme: 'light',
-    render: () => (
+    render: (actions) => (
       <div className="flex flex-col justify-between h-full p-4 text-[#0F1115]">
         <div className="flex items-center justify-between">
           <span className="font-mono-label text-[9px] text-[#0F1115]/55">
@@ -175,12 +178,19 @@ const SHOWCASE_CARDS: ShowcaseCard[] = [
           </div>
         </div>
 
-        <div className="flex items-center justify-between pt-1 border-t border-[#0F1115]/8 text-[10px]">
-          <span className="text-[#0F1115]/60 font-medium">P95 Read Query</span>
-          <span className="font-mono font-bold text-[#0F1115] bg-[#D4FF33] px-2 py-0.5 rounded-md">
-            8.2ms
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation()
+            actions?.onOpenInfra?.()
+          }}
+          className="w-full flex items-center justify-between px-3 py-1.5 rounded-full bg-[#0F1115] hover:bg-[#0B4F9F] text-white text-[10px] font-semibold transition-colors cursor-pointer"
+        >
+          <span>Infra Pipeline</span>
+          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[#D4FF33] text-[#0F1115] text-[9px] font-mono">
+            8.2ms <ArrowUpRight className="w-2.5 h-2.5" />
           </span>
-        </div>
+        </button>
       </div>
     ),
   },
@@ -221,7 +231,7 @@ const SHOWCASE_CARDS: ShowcaseCard[] = [
   {
     id: 'figma-tokens',
     theme: 'light',
-    render: (onOpenFigma) => (
+    render: (actions) => (
       <div className="flex flex-col justify-between h-full p-4 text-[#0F1115]">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
@@ -262,7 +272,7 @@ const SHOWCASE_CARDS: ShowcaseCard[] = [
           type="button"
           onClick={(e) => {
             e.stopPropagation()
-            onOpenFigma?.()
+            actions?.onOpenFigma?.()
           }}
           className="w-full flex items-center justify-between px-3 py-1.5 rounded-full bg-[#0F1115] hover:bg-[#0B4F9F] text-white text-[10px] font-semibold transition-colors cursor-pointer"
         >
@@ -372,9 +382,13 @@ const SHOWCASE_CARDS: ShowcaseCard[] = [
 
 interface HeroCarousel3DProps {
   onOpenFigma?: () => void
+  onOpenInfra?: () => void
 }
 
-export const HeroCarousel3D: React.FC<HeroCarousel3DProps> = ({ onOpenFigma }) => {
+export const HeroCarousel3D: React.FC<HeroCarousel3DProps> = ({
+  onOpenFigma,
+  onOpenInfra,
+}) => {
   const containerRef = useRef<HTMLDivElement>(null)
   const [rotationOffset, setRotationOffset] = useState(0)
   const [activeIndex, setActiveIndex] = useState(3) // Center on dark/featured card initially
@@ -523,6 +537,8 @@ export const HeroCarousel3D: React.FC<HeroCarousel3DProps> = ({ onOpenFigma }) =
                   if (Math.abs(velocityRef.current) < 0.02) {
                     if (card.id === 'figma-tokens' && onOpenFigma) {
                       onOpenFigma()
+                    } else if (card.id === 'db-topology' && onOpenInfra) {
+                      onOpenInfra()
                     } else {
                       setRotationOffset(i)
                     }
@@ -538,14 +554,14 @@ export const HeroCarousel3D: React.FC<HeroCarousel3DProps> = ({ onOpenFigma }) =
                     : 'opacity 0.25s ease',
                 }}
                 className={`absolute w-[212px] lg:w-[228px] h-[252px] lg:h-[268px] rounded-[24px] overflow-hidden ${surfaceClass} ${
-                  card.id === 'figma-tokens'
+                  card.id === 'figma-tokens' || card.id === 'db-topology'
                     ? 'cursor-pointer hover:ring-2 hover:ring-[#D4FF33]'
                     : 'hover:ring-2 hover:ring-white/60'
                 }`}
               >
                 {/* Specular top highlight rim */}
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent" />
-                {card.render(onOpenFigma)}
+                {card.render({ onOpenFigma, onOpenInfra })}
               </div>
             )
           })}
@@ -580,6 +596,8 @@ export const HeroCarousel3D: React.FC<HeroCarousel3DProps> = ({ onOpenFigma }) =
               onClick={() => {
                 if (i === activeIndex && card.id === 'figma-tokens' && onOpenFigma) {
                   onOpenFigma()
+                } else if (i === activeIndex && card.id === 'db-topology' && onOpenInfra) {
+                  onOpenInfra()
                 } else {
                   setActiveIndex(i)
                 }
@@ -594,7 +612,7 @@ export const HeroCarousel3D: React.FC<HeroCarousel3DProps> = ({ onOpenFigma }) =
               transition={{ type: 'spring', stiffness: 260, damping: 26 }}
               className={`absolute w-[202px] sm:w-[220px] h-[246px] rounded-[24px] overflow-hidden cursor-pointer ${surfaceClass}`}
             >
-              {card.render(onOpenFigma)}
+              {card.render({ onOpenFigma, onOpenInfra })}
             </motion.div>
           )
         })}
