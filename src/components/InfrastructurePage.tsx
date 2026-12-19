@@ -7,14 +7,13 @@ import {
 } from 'framer-motion'
 import {
   ArrowDown,
-  ArrowLeft,
   ArrowUpRight,
   Check,
   ChevronDown,
   Database,
   ShieldCheck,
 } from 'lucide-react'
-import { HexMark } from './HexMark'
+import { GlassNav, type GlassNavTarget } from './GlassNav'
 import {
   AwsLogo,
   CloudflareLogo,
@@ -33,8 +32,8 @@ import {
 } from './IsometricNode3D'
 
 interface InfrastructurePageProps {
-  onBack: () => void
   onBuildStack: () => void
+  onNavigate: (target: GlassNavTarget) => void
 }
 
 type OrmKey = 'Drizzle ORM' | 'Prisma' | 'TypeORM'
@@ -191,8 +190,8 @@ const MOBILE_CURVED_PATH =
   'M 22 10 C 36 55, 8 95, 22 140 C 36 185, 8 225, 22 270 C 36 315, 8 355, 22 400 C 36 445, 8 485, 22 530 C 36 575, 8 615, 22 660 C 36 705, 8 745, 22 790 C 36 835, 8 875, 22 920 C 32 955, 22 975, 22 990'
 
 export const InfrastructurePage: React.FC<InfrastructurePageProps> = ({
-  onBack,
   onBuildStack,
+  onNavigate,
 }) => {
   const pipelineRef = useRef<HTMLDivElement>(null)
   const desktopPathRef = useRef<SVGPathElement>(null)
@@ -253,13 +252,7 @@ export const InfrastructurePage: React.FC<InfrastructurePageProps> = ({
   const commitLocked = scrollPct >= 0.69
 
   return (
-    <div
-      className="min-h-screen relative text-[#0F1115] overflow-x-clip"
-      style={{
-        background:
-          'linear-gradient(180deg, #073873 0%, #0B4F9F 12%, #247CD9 24%, #DCEAF9 44%, #F2F6FB 72%, #FFFFFF 100%)',
-      }}
-    >
+    <div className="min-h-screen relative bg-transparent text-[#0F1115] overflow-x-clip">
       {/* Subtle Perspective Dot-Grid */}
       <div
         aria-hidden="true"
@@ -271,68 +264,21 @@ export const InfrastructurePage: React.FC<InfrastructurePageProps> = ({
         }}
       />
 
-      {/* Top Sticky Apple-Glass Bar */}
-      <header className="fixed top-3 sm:top-5 inset-x-0 z-50 px-3 sm:px-6 lg:px-10 pointer-events-none">
-        <div className="max-w-[1280px] mx-auto">
-          <nav
-            aria-label="Infrastructure workflow navigation"
-            className={`pointer-events-auto flex items-center justify-between gap-2 px-3 sm:px-4 py-2 rounded-full transition-all duration-300 ${
-              scrollPct > 0.18 ? 'glass-nav-scrolled' : 'glass-nav'
-            }`}
-          >
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={onBack}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                  scrollPct > 0.18
-                    ? 'bg-[#0F1115]/6 hover:bg-[#0F1115]/12 text-[#0F1115]'
-                    : 'bg-white/15 hover:bg-white/25 text-white'
-                }`}
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">HexraTech</span>
-              </button>
-
-              <div className="hidden md:flex items-center gap-2 pl-1">
-                <HexMark
-                  className="w-5 h-5"
-                  variant={scrollPct > 0.18 ? 'dark' : 'light'}
-                />
-                <span
-                  className={`font-display font-semibold text-sm tracking-tight ${
-                    scrollPct > 0.18 ? 'text-[#0F1115]' : 'text-white'
-                  }`}
-                >
-                  Database &amp; Infra Pipeline
-                </span>
-              </div>
-            </div>
-
-            {/* Active Layer Indicator Pill */}
-            <div className="hidden sm:flex items-center gap-1.5 font-mono text-[10.5px]">
-              <span className="w-2 h-2 rounded-full bg-[#D4FF33]" />
-              <span
-                className={
-                  scrollPct > 0.18 ? 'text-[#0F1115]/80' : 'text-white/90'
-                }
-              >
-                {PIPELINE_LAYERS[activeLayerIndex].index} / 08 —{' '}
-                {PIPELINE_LAYERS[activeLayerIndex].vendor}
-              </span>
-            </div>
-
-            <button
-              type="button"
-              onClick={onBuildStack}
-              className="inline-flex items-center gap-1.5 bg-[#D4FF33] hover:bg-[#dcff57] text-[#0F1115] font-mono-label text-[10px] sm:text-[10.5px] font-semibold px-3.5 py-2 rounded-full shadow-[0_6px_20px_-4px_rgba(212,255,51,0.55)] transition-colors cursor-pointer"
-            >
-              <span>BUILD YOUR STACK</span>
-              <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.3]" />
-            </button>
-          </nav>
-        </div>
-      </header>
+      <GlassNav
+        onNavigate={onNavigate}
+        onStartProject={onBuildStack}
+        startLabel="BUILD YOUR STACK"
+        tone="adaptive"
+        centerContent={
+          <div className="hidden sm:flex items-center gap-2 rounded-full border border-white/70 bg-white/70 px-3 py-1.5 text-[#31536d] shadow-sm">
+            <span className="h-2 w-2 rounded-full bg-[#D4FF33]" />
+            <span className="font-mono text-[9px] sm:text-[10px]">
+              {PIPELINE_LAYERS[activeLayerIndex].index} / 08 —{' '}
+              {PIPELINE_LAYERS[activeLayerIndex].vendor}
+            </span>
+          </div>
+        }
+      />
 
       {/* Hero Intro */}
       <section className="relative z-10 pt-28 sm:pt-36 pb-10 sm:pb-14 px-4 sm:px-8 text-center">

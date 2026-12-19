@@ -72,7 +72,12 @@ export const LogoStrip: React.FC<LogoStripProps> = ({
   return (
     <section
       aria-label="Core technology stack and partners"
-      className="bg-white border-b border-[#0F1115]/6 py-8 sm:py-11"
+      className="border-b border-white/45 py-8 sm:py-11 backdrop-blur-[22px]"
+      style={{
+        background: 'rgba(242, 248, 253, 0.42)',
+        WebkitBackdropFilter: 'blur(22px) saturate(180%)',
+        backdropFilter: 'blur(22px) saturate(180%)',
+      }}
     >
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-5 gap-x-6 sm:gap-x-8 items-center justify-items-center">

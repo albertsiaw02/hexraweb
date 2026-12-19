@@ -6,7 +6,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion'
-import { ArrowLeft, ArrowUpRight, Sparkles } from 'lucide-react'
+import { ArrowUpRight, Sparkles } from 'lucide-react'
 
 const FigmaMark: React.FC<{ className?: string }> = ({ className = 'w-3.5 h-3.5' }) => (
   <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.9">
@@ -17,14 +17,14 @@ const FigmaMark: React.FC<{ className?: string }> = ({ className = 'w-3.5 h-3.5'
     <path d="M6 18a3 3 0 0 1 3-3h3v3a3 3 0 0 1-6 0Z" />
   </svg>
 )
-import { HexMark } from './HexMark'
+import { GlassNav, type GlassNavTarget } from './GlassNav'
 import { MorphingHardwareFrame, StaticDeviceFrame } from './DeviceHardwareFrame'
 import { type DeviceMode } from './SharedLiveApp'
 
 interface UiUxShowcasePageProps {
-  onBack: () => void
   onOpenFigma: () => void
   onStartDesignProject: () => void
+  onNavigate: (target: GlassNavTarget) => void
 }
 
 interface ChapterSpec {
@@ -87,9 +87,9 @@ const CHAPTERS: ChapterSpec[] = [
 ]
 
 export const UiUxShowcasePage: React.FC<UiUxShowcasePageProps> = ({
-  onBack,
   onOpenFigma,
   onStartDesignProject,
+  onNavigate,
 }) => {
   const stageRef = useRef<HTMLDivElement>(null)
   const [stageWidth, setStageWidth] = useState<number>(1280)
@@ -246,7 +246,7 @@ export const UiUxShowcasePage: React.FC<UiUxShowcasePageProps> = ({
   return (
     <div
       onPointerMove={handlePointerMove}
-      className="min-h-screen relative bg-gradient-to-b from-[#E9F2FC] via-[#F4F7FB] to-white text-[#0F1115] overflow-x-clip"
+      className="min-h-screen relative bg-transparent text-[#0F1115] overflow-x-clip"
     >
       {/* Fixed Sapphire Atmospheric Backdrop that fades smoothly into studio silver-white */}
       <motion.div
@@ -258,7 +258,7 @@ export const UiUxShowcasePage: React.FC<UiUxShowcasePageProps> = ({
           className="w-full h-full"
           style={{
             background:
-              'linear-gradient(168deg, #073873 0%, #0B4F9F 34%, #247CD9 72%, #A2D2FF 100%)',
+              'linear-gradient(168deg, rgba(7,56,115,.28) 0%, rgba(11,79,159,.22) 34%, rgba(36,124,217,.12) 72%, rgba(162,210,255,.08) 100%)',
           }}
         />
       </motion.div>
@@ -275,97 +275,50 @@ export const UiUxShowcasePage: React.FC<UiUxShowcasePageProps> = ({
         }}
       />
 
-      {/* Sticky Apple-Glass Top Navigation Bar */}
-      <header className="fixed top-3 sm:top-5 inset-x-0 z-50 px-3 sm:px-6 lg:px-10 pointer-events-none">
-        <div className="max-w-[1280px] mx-auto">
-          <nav
-            aria-label="UI/UX showcase navigation"
-            className={`pointer-events-auto flex items-center justify-between gap-2 px-3 sm:px-4 py-2 rounded-full transition-all duration-300 ${
-              navbarDarkText ? 'glass-nav-scrolled' : 'glass-nav'
+      <GlassNav
+        onNavigate={onNavigate}
+        onStartProject={onStartDesignProject}
+        startLabel="START DESIGN PROJECT"
+        tone="adaptive"
+        actionContent={
+          <button
+            type="button"
+            onClick={onOpenFigma}
+            className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono-label text-[10px] font-semibold transition-colors cursor-pointer ${
+              navbarDarkText
+                ? 'text-[#0F1115]/80 hover:bg-[#0F1115]/6'
+                : 'text-white/90 hover:bg-white/12'
             }`}
           >
-            {/* Back + HexraTech Mark */}
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={onBack}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                  navbarDarkText
-                    ? 'bg-[#0F1115]/6 hover:bg-[#0F1115]/12 text-[#0F1115]'
-                    : 'bg-white/15 hover:bg-white/25 text-white'
-                }`}
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">HexraTech</span>
-              </button>
-
-              <div className="hidden lg:flex items-center gap-2 pl-1">
-                <HexMark
-                  className="w-5 h-5"
-                  variant={navbarDarkText ? 'dark' : 'light'}
-                />
-                <span
-                  className={`font-display font-semibold text-sm tracking-tight ${
-                    navbarDarkText ? 'text-[#0F1115]' : 'text-white'
+            <FigmaMark className="w-3.5 h-3.5" />
+            <span>FIGMA KIT</span>
+          </button>
+        }
+        centerContent={
+          <div className="flex items-center gap-1">
+            {CHAPTERS.map((ch, idx) => {
+              const isActive = activeMode === ch.mode
+              return (
+                <button
+                  key={ch.id}
+                  type="button"
+                  onClick={() => scrollToChapter(idx)}
+                  className={`px-2 sm:px-3 py-1.5 rounded-full font-mono text-[9px] sm:text-[11px] font-semibold transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-[#D4FF33] text-[#0F1115] shadow-xs'
+                      : navbarDarkText
+                        ? 'text-[#0F1115]/65 hover:text-[#0F1115] hover:bg-[#0F1115]/5'
+                        : 'text-white/75 hover:text-white hover:bg-white/12'
                   }`}
                 >
-                  UI/UX Showcase
-                </span>
-              </div>
-            </div>
-
-            {/* Center: Breakpoint Chapter Switcher */}
-            <div className="flex items-center gap-1">
-              {CHAPTERS.map((ch, idx) => {
-                const isActive = activeMode === ch.mode
-                return (
-                  <button
-                    key={ch.id}
-                    type="button"
-                    onClick={() => scrollToChapter(idx)}
-                    className={`px-2.5 sm:px-3.5 py-1.5 rounded-full font-mono text-[10px] sm:text-[11px] font-semibold transition-all cursor-pointer ${
-                      isActive
-                        ? 'bg-[#D4FF33] text-[#0F1115] shadow-xs'
-                        : navbarDarkText
-                          ? 'text-[#0F1115]/65 hover:text-[#0F1115] hover:bg-[#0F1115]/5'
-                          : 'text-white/75 hover:text-white hover:bg-white/12'
-                    }`}
-                  >
-                    <span className="hidden sm:inline">0{idx + 1} • </span>
-                    <span>{ch.breakpoint}</span>
-                  </button>
-                )
-              })}
-            </div>
-
-            {/* Right: Figma & Start Project */}
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={onOpenFigma}
-                className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono-label text-[10px] font-semibold transition-colors cursor-pointer ${
-                  navbarDarkText
-                    ? 'text-[#0F1115]/80 hover:bg-[#0F1115]/6'
-                    : 'text-white/90 hover:bg-white/12'
-                }`}
-              >
-                <FigmaMark className="w-3.5 h-3.5" />
-                <span>FIGMA KIT</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={onStartDesignProject}
-                className="inline-flex items-center gap-1.5 bg-[#D4FF33] hover:bg-[#dcff57] text-[#0F1115] font-mono-label text-[10px] sm:text-[10.5px] font-semibold px-3.5 py-2 rounded-full shadow-[0_6px_20px_-4px_rgba(212,255,51,0.55)] transition-colors cursor-pointer"
-              >
-                <span className="hidden sm:inline">START DESIGN PROJECT</span>
-                <span className="sm:hidden">START</span>
-                <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.3]" />
-              </button>
-            </div>
-          </nav>
-        </div>
-      </header>
+                  <span className="hidden sm:inline">0{idx + 1} • </span>
+                  <span>{ch.breakpoint}</span>
+                </button>
+              )
+            })}
+          </div>
+        }
+      />
 
       {/* DESKTOP / TABLET (>= md): Continuous Sticky 3D Scroll Stage */}
       <div
